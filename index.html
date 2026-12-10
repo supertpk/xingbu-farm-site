@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星布谷地 · 田地规划器</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
+      <nav class="top-nav" aria-label="页面导航"><a href="#planner">排布</a><a href="#guide">肥料与资料</a></nav>
+    </header>
+    <main class="page" id="top">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">星布谷地 / 种植</p>
+          <h1>田地规划器</h1>
+          <p class="hero-copy">输入田数和库存，排出刷丰硕、奇异和果王的种法。</p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"></div>
+      </section>
+      <div id="planner" class="workspace">
+        <aside class="controls" aria-label="排布设置">
+          <form id="planner-form" class="panel">
+            <h2 class="panel-title">我的田地</h2>
+            <div class="fields input-row">
+              <label class="field">可种格数<input id="plots" name="plots" type="number" min="1" max="72" value="65" required></label>
+              <label class="field">行<input id="rows" name="rows" type="number" min="1" max="9" value="8" required></label>
+              <label class="field">列<input id="cols" name="cols" type="number" min="1" max="10" value="9" required></label>
+            </div>
+            <div class="check-row"><label><input id="use-scarecrow" type="checkbox" checked> 布置 1 个稻草人</label><label class="coverage-input"><input id="coverage" type="number" min="1" max="30" value="30" required aria-label="稻草人最多覆盖格数"> 格</label></div>
+            <fieldset class="goal-options">
+              <legend>优先目标</legend>
+              <label class="goal-option"><input type="radio" name="goal" value="king" checked><span>梦幻果王</span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="balanced"><span>丰硕和奇异</span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="large"><span>丰硕</span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="odd"><span>奇异</span></label>
+            </fieldset>
+            <fieldset class="king-balance-options" id="king-balance-options">
+              <legend>果王优先后兼顾</legend>
+              <label class="goal-option"><input type="radio" name="king-balance" value="counts"><span>各品种数量接近<small>全田合计，包含播种和移栽株</small></span></label>
+              <label class="goal-option"><input type="radio" name="king-balance" value="variants" checked><span>丰硕和奇异机会接近<small>比较果王区外幼苗的估算评分</small></span></label>
+            </fieldset>
+            <details class="settings-details">
+              <summary>果王解锁、邻格规则和田形</summary>
+              <div class="fields">
+                <label class="field">丰硕与奇异的邻格<select id="neighbors"><option value="4">上下左右 · 公测攻略</option><option value="8">包含斜角 · 连接测试攻略</option></select></label>
+                <label class="field">重点作物<select id="target"><option value="">所有作物</option></select></label>
+                <label class="check-row"><input id="king-unlocked" type="checkbox" checked> 游戏里已解锁梦幻果王</label>
+                <button id="edit-layout" type="button" class="text-button" aria-pressed="false">手动标出可种格</button>
+                <button id="auto-layout" type="button" class="text-button" hidden>改回自动排田</button>
+              </div>
+            </details>
+            <h2 class="panel-title">作物与库存</h2>
+            <p class="panel-copy">种子数量留空表示不限。丰硕和奇异填写可整株移栽的成熟植株。</p>
+            <div id="crop-list"></div>
+            <datalist id="crop-catalog"></datalist>
+            <div class="add-crop-row"><button id="add-crop" type="button" class="text-button">＋ 添加作物</button><button id="load-example" type="button" class="text-button">载入示例</button></div>
+            <button class="run-button" type="submit">生成排布 <span aria-hidden="true">↗</span></button>
+            <p class="form-notice" id="form-notice" aria-live="polite"></p>
+          </form>
+        </aside>
+
+        <section class="result-column" id="result" aria-label="排布结果" aria-busy="true">
+          <div class="panel result-panel">
+            <div class="result-head">
+              <div><p id="result-caption" class="eyebrow">8 × 9 田地</p><h2 class="panel-title">播种图</h2></div>
+              <div class="view-options" role="group" aria-label="图层">
+                <button type="button" class="view-button" data-view="planting" aria-pressed="true">播种</button>
+                <button type="button" class="view-button" data-view="large" aria-pressed="false">丰硕</button>
+                <button type="button" class="view-button" data-view="odd" aria-pressed="false">奇异</button>
+                <button type="button" class="view-button" data-view="coverage" aria-pressed="false">稻草人</button>
+                <button type="button" class="view-button" data-view="fertilizer" aria-pressed="false">施肥</button>
+              </div>
+            </div>
+            <div class="stats" id="stats" aria-live="polite"></div>
+            <p class="outside-king" id="outside-king" hidden></p>
+            <div class="board-frame" id="board-frame"><div id="board" class="board" aria-label="田地坐标图"></div></div>
+            <div class="legend" id="legend" aria-label="播种图图例"></div>
+            <div class="coverage-tools" id="coverage-tools" hidden>
+              <p id="coverage-status" class="panel-copy" aria-live="polite"></p>
+              <div class="coverage-actions">
+                <button id="edit-coverage" type="button" class="text-button">按黄虚线标记</button>
+                <button id="cancel-coverage" type="button" class="text-button" hidden>取消标记</button>
+                <button id="clear-coverage-reference" type="button" class="text-button" hidden>清除实测参照</button>
+              </div>
+            </div>
+            <div class="fertilizer-plan" id="fertilizer-plan" hidden>
+              <label class="field">果王区外施肥目标<select id="fertilizer-goal"><option value="quality">优先刷丰硕和奇异</option><option value="speed">优先缩短成熟时间</option><option value="yield">优先增加果实数量</option></select></label>
+              <div class="fertilizer-rows" id="fertilizer-rows" aria-live="polite"></div>
+            </div>
+            <p class="cell-details" id="cell-details" aria-live="polite">点选田格查看种植说明。</p>
+            <details class="settings-details rule-comparison">
+              <summary>同一张田图按四向和八向分别怎么算</summary>
+              <p class="panel-copy">保留当前田形和种法，只改邻格范围。下表统计有对应邻株的苗数。</p>
+              <table><thead><tr><th scope="col">规则</th><th scope="col">有同种</th><th scope="col">有异种</th><th scope="col">两类都有</th></tr></thead><tbody id="comparison"></tbody></table>
+            </details>
+          </div>
+
+          <div class="plan-lists">
+            <section class="panel plan-section"><h2 class="panel-title">果王候选区</h2><p class="panel-copy">同品种的成熟丰硕、奇异可相邻或斜放，另外两格补同品种苗。点候选可在田里定位。</p><div id="project-list" class="project-list"></div></section>
+            <section class="panel plan-section"><h2 class="panel-title">用量与生长周期</h2><p class="panel-copy">显示图鉴成熟天数。整株移栽的成熟作物无需等待。</p><div id="inventory-list" class="inventory-list"></div><div id="sowing-guide"></div></section>
+          </div>
+        </section>
+      </div>
+
+      <section class="guide-section" id="guide">
+        <p class="eyebrow">种植笔记</p>
+        <h2>三种肥料怎么撒</h2>
+        <p class="panel-copy">同一茬作物只施一次肥，按你这一茬的目标选。</p>
+        <div class="guide-grid" id="fertilizer-list"></div>
+        <details class="rules">
+          <summary>排布怎么算，游戏规则和资料从哪里来</summary>
+          <div class="rules-content">
+            <p><strong>丰硕和奇异。</strong>以单株为中心数邻格。同品种邻株支持丰硕，其他品种邻株支持奇异。同一株可能两项都符合。12 月 9 日的公测攻略说只看上下左右，10 月 19 日的连接测试攻略说也算斜角。默认按公测攻略，可在设置里切换。热图格上的数字是邻株数。果王优先会先保留候选，再兼顾果王区外两种邻株条件。公开资料没有给出能复算公测出率的完整公式。</p>
+            <p><strong>梦幻果王。</strong>成熟丰硕、成熟奇异、两株待成熟苗必须同品种，位于同一个 2×2。成熟株可以在边上相邻，也可以斜放。中间按丰硕和奇异交替排，上下播同品种苗，就会出现重叠候选。果王成功会占四格并消耗区内植株，重叠位置共用材料。部分攻略写问苗达到 6 级，有攻略配图显示完成 6 级问卷后才领到解锁奖励，建议以游戏显示的解锁状态为准。</p>
+            <p><strong>稻草人。</strong>规划器逐个比较田图外第一圈和田图中没有种植的空位。每处沿相连田格估算覆盖，最多 30 格。覆盖计入丰硕和奇异的排布评分。「稻草人」图层用黄虚线显示建议位置的覆盖范围，可另用紫虚线对照游戏里的实测范围。</p>
+            <p><strong>作物周期。</strong>默认采用客户端资料里的图鉴天数。旧教程和当前游戏可能有差异，实际用你填入的天数。复收轮数单列，成熟天数不换算成现实分钟。</p>
+            <ul id="sources"></ul>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
+  </div>
+</body>
+</html>
