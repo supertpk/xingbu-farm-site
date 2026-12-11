@@ -176,21 +176,20 @@
       scarecrow: $('use-scarecrow').checked, coverage: Number($('coverage').value) || 30,
       goal: form.querySelector('[name="goal"]:checked').value,
       kingBalance: form.querySelector('[name="king-balance"]:checked').value, fertilizerGoal, crops,
-      neighbors: Number($('neighbors').value), target: $('target').value || null,
+      target: $('target').value || null,
       kingUnlocked: $('king-unlocked').checked, active: manualLayout?.cells.slice() ?? null,
       observedCoverage: observedCoverage?.slice() ?? null,
     };
   }
 
   const example = {
-    rows: 8, cols: 9, plots: 65, scarecrow: true, coverage: 30, goal: 'king', kingBalance: 'variants', neighbors: 4, kingUnlocked: true,
+    rows: 8, cols: 9, plots: 65, scarecrow: true, coverage: 30, goal: 'king', kingBalance: 'variants', kingUnlocked: true,
     crops: [{ name: '辣椒', large: 2, odd: 2 }, { name: '小麦' }, { name: '玉米' }],
   };
 
   function load(saved) {
     for (const id of ['rows', 'cols', 'plots', 'coverage']) $(id).value = saved[id];
     $('use-scarecrow').checked = saved.scarecrow;
-    $('neighbors').value = saved.neighbors === 8 ? '8' : '4';
     $('king-unlocked').checked = saved.kingUnlocked !== false;
     manualLayout = Array.isArray(saved.active) && saved.active.length === saved.rows * saved.cols && saved.active.some(Boolean)
       ? { rows: saved.rows, cols: saved.cols, cells: saved.active.map(Boolean) } : null;
@@ -293,9 +292,7 @@
     if (!info || cell?.kind !== 'seed') {
       return view === 'fertilizer' && cell && projectAt(row, col).length ? `${short}\n保留这株成熟作物作配对材料。` : short;
     }
-    const alternative = result.alternative.cellMetrics[index];
-    const description = (neighbors, counts) => `${neighbors === 4 ? '四向' : '八向'} · 同种邻株 ${counts.same} · 异种邻株 ${counts.different}（${counts.distinct} 种）`;
-    let text = `${short}\n${description(result.neighbors, info)}\n${description(result.alternative.neighbors, alternative)}`;
+    let text = `${short}\n九宫格外圈 · 同种邻株 ${info.same} · 异种邻株 ${info.different}（${info.distinct} 种）`;
     if (view === 'fertilizer' || projectAt(row, col).length) {
       const recommendation = fertilizerAt(index);
       const { name } = fertilizerInfo(recommendation.tone);
@@ -322,7 +319,7 @@
       const dy = Math.abs(Math.floor(point / result.cols) - row);
       const dx = Math.abs(point % result.cols - col);
       button.classList.toggle('selected', button === chosen);
-      button.classList.toggle('neighbor-selected', Boolean(chosen && (view === 'large' || view === 'odd') && dx + dy > 0 && (result.neighbors === 8 ? Math.max(dx, dy) === 1 : dx + dy === 1)));
+      button.classList.toggle('neighbor-selected', Boolean(chosen && (view === 'large' || view === 'odd') && Math.max(dx, dy) === 1));
       button.classList.toggle('candidate-selected', Boolean(selectedProject?.cells.includes(point)));
       button.setAttribute('aria-pressed', String(button === chosen));
     }
@@ -708,7 +705,7 @@
     lastCrops = config.crops;
     lastConfig = config;
     coverageFeedback = '';
-    $('result-caption').textContent = `${next.rows} × ${next.cols} 田地 · 已种植 ${next.used} / ${config.plots} 格 · ${next.neighbors} 邻格`;
+    $('result-caption').textContent = `${next.rows} × ${next.cols} 田地 · 已种植 ${next.used} / ${config.plots} 格 · 九宫格外圈`;
     const statistics = [
       ['丰硕有同种邻株', next.metrics.largeEligible], ['奇异有异种邻株', next.metrics.oddEligible],
       ['果王 2×2 候选', next.metrics.kingCandidates], ['最多互不重叠', next.metrics.kingIndependent],
@@ -719,20 +716,13 @@
       const { seedCount, largeEligible, oddEligible, bothEligible, largeScore, oddScore } = next.outsideKing;
       outside.textContent = `果王区外 ${seedCount} 株苗 · ${largeEligible} 株有同种邻株 · ${oddEligible} 株有异种邻株 · ${bothEligible} 株两类都有`;
       if (seedCount && Number.isFinite(largeScore) && Number.isFinite(oddScore)) {
-        outside.textContent += ` · 估算评分（满分 100）丰硕 ${largeScore}，奇异 ${oddScore}`;
+        outside.textContent += ` · 相对布局分（满分 100）丰硕 ${largeScore}，奇异 ${oddScore}`;
       }
     }
     $('stats').replaceChildren(...statistics.map(([label, value]) => {
       const stat = element('div', 'stat');
       stat.append(element('span', 'stat-value', value), element('span', '', label));
       return stat;
-    }));
-    $('comparison').replaceChildren(...[next, next.alternative].sort((a, b) => a.neighbors - b.neighbors).map(({ neighbors, metrics }) => {
-      const row = element('tr');
-      const rule = element('th', '', `${neighbors === 4 ? '四向' : '八向'}${neighbors === next.neighbors ? '（当前）' : ''}`);
-      rule.scope = 'row';
-      row.append(rule, ...['largeEligible', 'oddEligible', 'bothEligible'].map((key) => element('td', '', metrics[key])));
-      return row;
     }));
     $('legend').replaceChildren(
       ...lastCrops.map((crop, index) => legendItem(crop.name, '', index)),

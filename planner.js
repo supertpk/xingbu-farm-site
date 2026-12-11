@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  const cropNeighborCount = 8;
+
   const clampInt = (value, low, high, fallback = low) => {
     const number = Number(value);
     return Number.isFinite(number) ? Math.min(high, Math.max(low, Math.trunc(number))) : fallback;
@@ -218,13 +220,13 @@
     return options.length ? options : empty();
   }
 
-  function neighborhood(active, rows, cols, size) {
+  function neighborhood(active, rows, cols) {
     return active.map((opened, index) => {
       const neighbors = [];
       if (!opened) return neighbors;
       const row = Math.floor(index / cols), col = index % cols;
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-        if ((!dr && !dc) || (size === 4 && dr && dc)) continue;
+        if (!dr && !dc) continue;
         const y = row + dr, x = col + dc;
         if (y >= 0 && y < rows && x >= 0 && x < cols && active[y * cols + x]) neighbors.push(y * cols + x);
       }
@@ -232,12 +234,13 @@
     });
   }
 
-  function measure(board, neighborCells, covered, cropCount, goal, target, size, details = false, excluded = null,
+  function measure(board, neighborCells, covered, cropCount, goal, target, details = false, excluded = null,
     availableVariety = cropCount) {
     let largeWeight = 0, oddWeight = 0, focusLarge = 0, focusOdd = 0, bothWeight = 0;
     let largePotential = 0, oddPotential = 0;
-    const largeMaximum = 1.22 + 0.34 * (size - 1);
-    const oddMaximum = 1.22 + 0.14 * (size - 1) + 0.42 * Math.max(0, Math.min(size, availableVariety - 1) - 1);
+    const largeMaximum = 1.22 + 0.34 * (cropNeighborCount - 1);
+    const oddMaximum = 1.22 + 0.14 * (cropNeighborCount - 1)
+      + 0.42 * Math.max(0, Math.min(cropNeighborCount, availableVariety - 1) - 1);
     const metrics = details ? { largeEligible: 0, oddEligible: 0, bothEligible: 0,
       largeStrong: 0, oddStrong: 0, coveredSeeds: 0, seedCount: 0 } : null;
     const cellMetrics = details ? Array(board.length).fill(null) : null;
@@ -277,8 +280,8 @@
         metrics.largeEligible += Number(same > 0);
         metrics.oddEligible += Number(different > 0);
         metrics.bothEligible += Number(same > 0 && different > 0);
-        metrics.largeStrong += Number(same >= size / 2);
-        metrics.oddStrong += Number(distinct >= 2 || different >= size / 2);
+        metrics.largeStrong += Number(same >= cropNeighborCount / 2);
+        metrics.oddStrong += Number(distinct >= 2 || different >= cropNeighborCount / 2);
         metrics.coveredSeeds += Number(covered[index]);
         cellMetrics[index] = { same, different, distinct,
           largeScore: Math.round(largeScore * 100) / 100, oddScore: Math.round(oddScore * 100) / 100 };
@@ -641,7 +644,6 @@
     const goal = config.goal || "balanced";
     const kingBalance = config.kingBalance === "counts" ? "counts" : "variants";
     const evenCounts = goal === "king" && kingBalance === "counts";
-    const size = Number(config.neighbors) === 8 ? 8 : 4;
     const kingUnlocked = config.kingUnlocked !== false;
     const random = makeRandom(config.seed);
     const cropIds = new Set();
@@ -658,7 +660,7 @@
       ? Math.min(crop.large, crop.odd, Math.floor(crop.seeds / 2)) : 0), 0) : 0;
     const active = specified || chooseFootprint(rows, cols, plots, pairs);
     const squares = kingUnlocked ? completeSquares(active, rows, cols) : [];
-    const neighbors = neighborhood(active, rows, cols, size);
+    const neighbors = neighborhood(active, rows, cols);
     const useScarecrow = Boolean(config.scarecrow);
     const uncovered = Array(active.length).fill(false);
     const readyOptions = readyBoard({ active, squares, rows, cols, crops, target, enabled: kingUnlocked });
@@ -666,7 +668,7 @@
     const workingKingCells = Array(rows * cols);
     const scoreFor = (board, covered) => {
       const excluded = prioritizeOutside ? kingCellMask(board, squares, variety, target, workingKingCells) : null;
-      return measure(board, neighbors, covered, variety, goal, target, size, false, excluded, availableVariety);
+      return measure(board, neighbors, covered, variety, goal, target, false, excluded, availableVariety);
     };
     const search = (keep, covered, initialBoard) => optimizeBoard({
       ...keep, free: active.flatMap((opened, index) => opened && keep.fixed[index] < 0 ? [index] : []),
@@ -679,7 +681,7 @@
       let best;
       for (const option of options) {
         if (option.scarecrow) distinct.add([option.scarecrow.row, option.scarecrow.col].join(","));
-        const score = measure(candidate, neighbors, option.covered, variety, goal, target, size,
+        const score = measure(candidate, neighbors, option.covered, variety, goal, target,
           false, excluded, availableVariety);
         const count = option.scarecrow?.count || 0;
         const compare = best ? score - best.score || count - best.count || option.proximity - best.proximity : 1;
@@ -716,11 +718,8 @@
     }
     const { board, bestCover, projects, independent } = bestLayout;
     const kingCells = kingCellMask(board, squares, variety, target);
-    const { metrics, cellMetrics } = measure(board, neighbors, bestCover.covered, variety, goal, target, size, true, null, availableVariety);
-    const { metrics: outsideKing } = measure(board, neighbors, bestCover.covered, variety, goal, target, size, true, kingCells, availableVariety);
-    const otherSize = size === 4 ? 8 : 4;
-    const otherNeighborhood = neighborhood(active, rows, cols, otherSize);
-    const alternative = measure(board, otherNeighborhood, bestCover.covered, variety, goal, target, otherSize, true, null, availableVariety);
+    const { metrics, cellMetrics } = measure(board, neighbors, bestCover.covered, variety, goal, target, true, null, availableVariety);
+    const { metrics: outsideKing } = measure(board, neighbors, bestCover.covered, variety, goal, target, true, kingCells, availableVariety);
     metrics.kingCandidates = projects.length;
     metrics.kingIndependent = independent;
     const counts = Object.fromEntries(crops.map((crop) => [crop.id, { seed: 0, large: 0, odd: 0 }]));
@@ -735,8 +734,8 @@
     });
     return {
       rows, cols, cells, active, covered: bestCover.covered, scarecrow: bestCover.scarecrow,
-      scarecrowCandidateCount: bestCover.candidateCount, neighbors: size, kingBalance,
-      metrics, outsideKing, kingCells, cellMetrics, alternative: { neighbors: otherSize, ...alternative },
+      scarecrowCandidateCount: bestCover.candidateCount, neighbors: cropNeighborCount, kingBalance,
+      metrics, outsideKing, kingCells, cellMetrics,
       projects, counts, used,
     };
   }

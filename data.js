@@ -31,7 +31,7 @@
     ],
     sources: [
       { title: '游戏内生活指南截图 · 丰硕、奇异、梦幻果王' },
-      { title: '米游社 · 公测种植总攻略（四向判定、三种肥料）', url: 'https://www.miyoushe.com/planet/article/80133043' },
+      { title: '米游社 · 公测种植总攻略（参考施肥建议）', url: 'https://www.miyoushe.com/planet/article/80133043' },
       { title: '米游社 · 公测果王和花王种法（育种与移栽示意）', url: 'https://www.miyoushe.com/planet/article/80068370' },
       { title: '米游社 · 连接测试果王技巧（八向判定、错峰施肥）', url: 'https://www.miyoushe.com/planet/article/78996205' },
       { title: '米游社 · 星布谷地种植学（果王拼法）', url: 'https://www.miyoushe.com/planet/article/78757924' },
