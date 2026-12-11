@@ -357,6 +357,27 @@
     }
   }
 
+  byId("download-example-card")?.addEventListener("click", async () => {
+    const imageElement = document.querySelector(".share-showcase img");
+    if (!imageElement) return;
+    try {
+      const image = await imageAt(imageElement.currentSrc || imageElement.src);
+      const entry = {
+        title: "第一株破土的新苗",
+        crop: "谷地日常",
+        note: "一株小苗，也是一段新故事。",
+        created: "2026-12-04T10:11:31+08:00",
+      };
+      const canvas = document.createElement("canvas");
+      canvas.width = preview.width;
+      canvas.height = preview.height;
+      drawCard(canvas, image, entry);
+      downloadCard(entry, canvas, galleryLive);
+    } catch (error) {
+      announce(galleryLive, error.message, true);
+    }
+  });
+
   file.addEventListener("change", () => {
     selectFile(file.files[0]);
     file.value = "";

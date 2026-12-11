@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>谷地种植簿 · 星布谷地种植指南与田地规划</title>
-  <meta name="description" content="星布谷地种植工具与经验分享。按库存规划田地，学习丰硕、奇异和梦幻果王的种法，制作收获分享卡。">
-  <link rel="stylesheet" href="styles.css?v=course">
-  <link rel="stylesheet" href="pages.css?v=course">
-  <script defer src="data.js?v=course"></script>
-  <script defer src="planner.js?v=course"></script>
-  <script defer src="app.js?v=course"></script>
+  <title>星布谷地种植指南 · 谷地种植簿</title>
+  <meta name="description" content="从玩家实拍到田地规划：学习星布谷地种植基础、浏览七篇攻略、留存公开收获示例并制作分享卡。">
+  <link rel="stylesheet" href="styles.css?v=20261211">
+  <link rel="stylesheet" href="pages.css?v=20261211">
+  <script defer src="data.js?v=20261211"></script>
+  <script defer src="planner.js?v=20261211"></script>
+  <script defer src="app.js?v=20261211"></script>
 </head>
 <body>
   <div class="shell">
@@ -20,14 +20,20 @@
       </nav>
     </header>
     <main class="page" id="top">
-      <section class="hero">
+      <section class="hero home-hero">
         <div class="hero-content">
-          <p class="eyebrow">星布谷地 / 种植</p>
-          <h1>田地规划器</h1>
-          <p class="hero-copy">输入田数和库存，排出刷丰硕、奇异和果王的种法。</p>
-          <div class="hero-links"><a href="#planner">开始规划 ↓</a><a href="basics.html">先学种植基础</a></div>
+          <p class="eyebrow">种植指南 · 玩家经验 · 田地规划</p>
+          <h1>让每一格田<br>都有个好收成</h1>
+          <p class="hero-copy">从一株新苗开始，学会培育丰硕与奇异，布置梦幻果王，也留下这片谷地的种植故事。</p>
+          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="guides.html">逛逛玩家攻略</a></div>
         </div>
-        <div class="hero-stamp" aria-hidden="true"></div>
+        <figure class="home-hero-photo"><img src="assets/gallery/first-sprout.webp" alt="谷地朋友们围着刚刚探出头的新苗合影" fetchpriority="high"><figcaption><span>今天的发现</span><strong>一株新苗，也是一段新故事</strong></figcaption></figure>
+      </section>
+      <section class="home-snapshot" aria-label="种植指南内容">
+        <span><strong>17</strong><small>种常见作物</small></span>
+        <span><strong>3</strong><small>条种植路线</small></span>
+        <span><strong>7</strong><small>篇玩家攻略整理</small></span>
+        <span class="snapshot-note">从自己的田，到大家分享的收成</span>
       </section>
       <div id="planner" class="workspace">
         <aside class="controls" aria-label="排布设置">
@@ -130,6 +136,10 @@
         <a href="guides.html"><strong>种植攻略</strong><span>对照米游社攻略和格子图排果王。</span></a>
         <a href="share.html"><strong>收获分享</strong><span>把你的收获截图做成分享卡。</span></a>
       </nav>
+      <section class="showcase-section" aria-labelledby="first-sprout-title">
+        <a class="showcase-photo" href="share.html" aria-label="去收获分享页看看完整示例"><img src="assets/gallery/first-sprout.webp" alt="一株小苗刚刚破土，谷地朋友围在旁边合影" loading="lazy"></a>
+        <div class="showcase-content"><p class="demo-label">网站示例 · 谷地收成相册</p><h2 id="first-sprout-title">第一株破土的新苗</h2><p>将田间日常留作纪念。这张示例照片随站点公开发布；你选的私人照片留在当前浏览器，可以下载分享卡再发给朋友。</p><a href="share.html">查看示例并制作图片卡 ↗</a></div>
+      </section>
     </main>
     <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
     <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
