@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>种植攻略 · 谷地种植簿</title>
-  <meta name="description" content="按原帖封面与出处整理七篇星布谷地米游社种植攻略，可搜索丰硕、奇异、果王与施肥经验。">
-  <link rel="stylesheet" href="styles.css?v=20261211">
-  <link rel="stylesheet" href="pages.css?v=20261211">
-  <script defer src="data.js?v=20261211"></script>
-  <script defer src="guides.js?v=20261211"></script>
+  <title>种植攻略与谷地玩法 · 谷地种植簿</title>
+  <meta name="description" content="七篇米游社种植讨论，另整理花卉、烹饪、生物、星海旅行、友邻与收藏等十六个玩法方向。">
+  <link rel="stylesheet" href="styles.css?v=20261211b">
+  <link rel="stylesheet" href="pages.css?v=20261211b">
+  <script defer src="data.js?v=20261211b"></script>
+  <script defer src="guides.js?v=20261211b"></script>
 </head>
 <body>
   <div class="shell">
@@ -18,7 +18,7 @@
     </header>
     <main class="page subpage">
       <section class="hero editorial-hero feature-hero">
-        <div class="hero-content"><p class="eyebrow">玩家经验 · 原帖可溯</p><h1>种植攻略</h1><p class="hero-copy">按原帖封面、作者与日期整理七篇攻略。搜索关键词，挑和手头库存最接近的种法。</p><div class="hero-links"><a href="#king-layouts">看果王排法 ↓</a><a href="#community">浏览七篇攻略</a></div></div>
+        <div class="hero-content"><p class="eyebrow">玩家经验 · 全玩法指南</p><h1>种植攻略与<br>谷地玩法</h1><p class="hero-copy">整理七篇米游社种植讨论，再补上花卉、烹饪、生物、星海旅行、友邻和收藏等十六个玩法方向。</p><div class="hero-links"><a href="#king-layouts">看果王排法 ↓</a><a href="#community">种植讨论（7）</a><a href="#other-guides">其他玩法（16）</a></div></div>
         <figure class="home-hero-photo"><img src="assets/guides/guide-80133043.webp" alt="米游社玩家绘制的星布谷地农作物种植攻略封面" fetchpriority="high"><figcaption><span>公测入门 · 玩家图解</span><strong>一张图读懂种植</strong></figcaption></figure>
         <div class="hero-stamp" aria-hidden="true"></div>
       </section>
@@ -53,7 +53,7 @@
       </section>
 
       <section id="community">
-        <div class="section-heading"><h2>攻略图册</h2><p>卡片含原帖封面、作者、日期、摘要和原文入口。摘要经过整理，不代替游戏图鉴与原帖。</p></div>
+        <div class="section-heading"><h2>米游社种植讨论</h2><p>七篇种植帖附原帖封面、作者、日期和出处。卡片摘要经过整理，具体玩法可回原帖核对。</p></div>
         <div class="guide-toolbar">
           <nav class="guide-filter-list" aria-label="筛选攻略分类">
             <button class="guide-filter" type="button" data-guide-filter="all" aria-pressed="true">全部 7 篇</button>
@@ -67,7 +67,25 @@
         </div>
         <div class="guide-grid" id="guide-grid" aria-live="polite"></div>
         <p class="guide-empty" id="guide-empty" hidden>没有找到这类文章，换个关键词试试。</p>
-        <p class="guide-disclaimer">现阶段收录七篇已核对的米游社文章，封面版权和观点归原作者。连接测试稿与公测稿出现冲突时，卡片会标明版本。</p>
+        <p class="guide-disclaimer">收录七篇已核对的米游社种植文章。封面与观点归原作者，连接测试稿与公测稿出现差异时会标明版本。</p>
+      </section>
+      <section id="other-guides" class="other-guides">
+        <div class="section-heading"><h2>种植之外的谷地攻略</h2><p>另整理十六个社区资料入口，覆盖花卉、烹饪、图鉴收集、星海旅行、友邻和装扮。</p></div>
+        <div class="topic-toolbar">
+          <nav class="topic-filter-list" aria-label="筛选其他玩法攻略">
+            <button class="topic-filter" type="button" data-topic-filter="all" aria-pressed="true">全部 16 个方向</button>
+            <button class="topic-filter" type="button" data-topic-filter="种植与花卉" aria-pressed="false">花卉与植物</button>
+            <button class="topic-filter" type="button" data-topic-filter="烹饪与制作" aria-pressed="false">烹饪</button>
+            <button class="topic-filter" type="button" data-topic-filter="收集图鉴" aria-pressed="false">收集图鉴</button>
+            <button class="topic-filter" type="button" data-topic-filter="探索与地图" aria-pressed="false">星海旅行</button>
+            <button class="topic-filter" type="button" data-topic-filter="社交与装扮" aria-pressed="false">友邻与装扮</button>
+            <button class="topic-filter" type="button" data-topic-filter="活动与奖励" aria-pressed="false">活动</button>
+          </nav>
+          <div class="guide-search"><label for="topic-search">搜攻略方向或要点</label><input id="topic-search" type="search" maxlength="60" placeholder="试试“星海”“生日”或“菜谱”"></div>
+        </div>
+        <div class="topic-grid" id="topic-grid" aria-live="polite"></div>
+        <p class="topic-empty" id="topic-empty" hidden>没有找到这个方向，换个关键词试试。</p>
+        <p class="guide-disclaimer">其他玩法摘要根据社区图鉴资料整理，版本和活动内容可能更新。点开资料页可查看详细条目。</p>
       </section>
     </main>
     <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>

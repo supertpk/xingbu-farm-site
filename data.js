@@ -158,5 +158,87 @@
         ],
       },
     ],
+    gameTopics: [
+      {
+        id: 'flower-breeding', title: '花卉杂交与自交', category: '种植与花卉', icon: '花',
+        summary: '按花色、品种和品质安排亲本，留意八邻格、浇水和周边空位。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p03.html',
+      },
+      {
+        id: 'cooking', title: '烹饪、奇迹盛宴与秘制菜谱', category: '烹饪与制作', icon: '锅',
+        summary: '查看厨具、菜品效果和体力恢复，也能查邻友事件中获取秘制菜谱的线索。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p04.html',
+      },
+      {
+        id: 'creatures', title: '鱼虫与海岸生物收集', category: '收集图鉴', icon: '生',
+        summary: '按栖息地、地区、季节、时段和天气筛选生物，规划每天的观察路线。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p05.html',
+      },
+      {
+        id: 'plants', title: '植物、作物与采集材料', category: '种植与花卉', icon: '植',
+        summary: '对照植物类别、原产星系、成熟周期和收获轮次，确认种子与材料来源。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p06.html',
+      },
+      {
+        id: 'dishes', title: '菜肴图鉴与菜谱查询', category: '烹饪与制作', icon: '食',
+        summary: '按菜品分类、难度和获取方式查阅料理，准备体力恢复或任务所需食物。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p07.html',
+      },
+      {
+        id: 'luca-fruits', title: '露卡果实与星球地貌', category: '收集图鉴', icon: '果',
+        summary: '按草地、河流、山崖、沙滩和天空等类别查找可改变星球景观的露卡果实。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p08.html',
+      },
+      {
+        id: 'neighbors', title: '星湾友邻与好感线索', category: '社交与装扮', icon: '友',
+        summary: '浏览不同星系与活动登场的友邻，了解生日、兴趣、擅长事项和礼物偏好。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p09.html',
+      },
+      {
+        id: 'materials', title: '材料与杂物收集', category: '收集图鉴', icon: '材',
+        summary: '查询木材、矿物、海岸拾取物等材料的用途和常见获取方式。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p10.html',
+      },
+      {
+        id: 'star-travel', title: '星海旅行入门', category: '探索与地图', icon: '海',
+        summary: '了解星锚、星区和岛屿探索规则，并查看旅行中可能出现的特殊奖励。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p40.html',
+      },
+      {
+        id: 'tafa-map', title: '塔法 T31 区岛屿资源', category: '探索与地图', icon: '塔',
+        summary: '对照 12 座小岛的地图和固定产出，规划树木、花卉、果实与采集路线。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p41.html',
+      },
+      {
+        id: 'hexia-map', title: '禾夏 H83 区岛屿资源', category: '探索与地图', icon: '禾',
+        summary: '按小岛位置查常驻资源，减少旅行时反复寻找树木、花卉和果实。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p42.html',
+      },
+      {
+        id: 'muxue-map', title: '沐雪季 H84 区岛屿资源', category: '探索与地图', icon: '雪',
+        summary: '查看沐雪季限定区域的 12 座小岛及其固定资源，安排季节采集。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p43.html',
+      },
+      {
+        id: 'furniture', title: '家具分类与套组', category: '社交与装扮', icon: '家',
+        summary: '按家具类别和主题套组查找装饰、绿植、户外布设与功能家具。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p44.html',
+      },
+      {
+        id: 'clothing', title: '服饰分类与套装', category: '社交与装扮', icon: '衣',
+        summary: '按连体装、上装、下装、袜子、鞋子和饰品整理服饰收藏。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p45.html',
+      },
+      {
+        id: 'birthdays', title: '生日互动与纪念奖励', category: '活动与奖励', icon: '庆',
+        summary: '整理生日当天与友邻互动、收到礼物和邮件奖励的玩法提示。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p59.html',
+      },
+      {
+        id: 'event-calendar', title: '活动日历与版本提醒', category: '活动与奖励', icon: '历',
+        summary: '按月份查看限时活动安排；实际规则和开放时间以游戏内公告为准。',
+        url: 'https://qingyanghuabendan.github.io/xbgd-wiki/p77.html',
+      },
+    ],
   };
 })();
