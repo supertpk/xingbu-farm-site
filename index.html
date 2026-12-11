@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>星布谷地 · 田地规划器</title>
-  <link rel="stylesheet" href="styles.css?v=8-neighbors">
-  <script defer src="data.js?v=8-neighbors"></script>
-  <script defer src="planner.js?v=8-neighbors"></script>
-  <script defer src="app.js?v=8-neighbors"></script>
+  <title>谷地种植簿 · 星布谷地种植指南与田地规划</title>
+  <meta name="description" content="星布谷地种植工具与经验分享。按库存规划田地，学习丰硕、奇异和梦幻果王的种法，制作收获分享卡。">
+  <link rel="stylesheet" href="styles.css?v=course">
+  <link rel="stylesheet" href="pages.css?v=course">
+  <script defer src="data.js?v=course"></script>
+  <script defer src="planner.js?v=course"></script>
+  <script defer src="app.js?v=course"></script>
 </head>
 <body>
   <div class="shell">
     <header class="site-header">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
-      <nav class="top-nav" aria-label="页面导航"><a href="#planner">排布</a><a href="#guide">肥料与资料</a></nav>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="index.html" aria-current="page">田地规划</a><a href="basics.html">种植基础</a><a href="guides.html">种植攻略</a><a href="share.html">收获分享</a>
+      </nav>
     </header>
     <main class="page" id="top">
       <section class="hero">
@@ -21,6 +25,7 @@
           <p class="eyebrow">星布谷地 / 种植</p>
           <h1>田地规划器</h1>
           <p class="hero-copy">输入田数和库存，排出刷丰硕、奇异和果王的种法。</p>
+          <div class="hero-links"><a href="#planner">开始规划 ↓</a><a href="basics.html">先学种植基础</a></div>
         </div>
         <div class="hero-stamp" aria-hidden="true"></div>
       </section>
@@ -120,8 +125,14 @@
           </div>
         </details>
       </section>
+      <nav class="page-directory" aria-label="探索其他页面">
+        <a href="basics.html"><strong>种植基础</strong><span>认清邻株、稻草人和三类肥料。</span></a>
+        <a href="guides.html"><strong>种植攻略</strong><span>对照米游社攻略和格子图排果王。</span></a>
+        <a href="share.html"><strong>收获分享</strong><span>把你的收获截图做成分享卡。</span></a>
+      </nav>
     </main>
     <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
+    <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
   </div>
 </body>
 </html>

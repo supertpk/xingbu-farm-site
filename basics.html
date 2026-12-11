@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>种植基础 · 谷地种植簿</title>
+  <meta name="description" content="从准备种子和每天浇水，到以九宫格邻株判断丰硕、奇异和布置梦幻果王。">
+  <link rel="stylesheet" href="styles.css?v=course">
+  <link rel="stylesheet" href="pages.css?v=course">
+  <script defer src="data.js?v=course"></script>
+  <script defer src="basics.js?v=course"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
+      <nav class="top-nav" aria-label="页面导航"><a href="index.html">田地规划</a><a href="basics.html" aria-current="page">种植基础</a><a href="guides.html">种植攻略</a><a href="share.html">收获分享</a></nav>
+    </header>
+    <main class="page subpage">
+      <section class="hero editorial-hero">
+        <div class="hero-content"><p class="eyebrow">从播种到收获</p><h1>种植基础</h1><p class="hero-copy">先学怎么数邻株，再决定这块田用来收果、刷变异，还是准备果王。</p><div class="hero-links"><a href="#neighbors">看九宫格示例 ↓</a><a href="#cycles">查成熟天数</a></div></div>
+        <div class="hero-stamp" aria-hidden="true"></div>
+      </section>
+
+      <section class="content-card" id="first-planting">
+        <div class="section-heading"><h2>种下第一茬</h2></div>
+        <ol class="step-list">
+          <li><strong>选种、挖田</strong><p>按已解锁田数排布。打算同日收获时，可以选同周期品种，或先播成熟较慢的作物。</p></li>
+          <li><strong>播种、照料</strong><p>每天查看并浇水，发现害虫及时处理。按这茬目标选一种肥。</p></li>
+          <li><strong>成熟后决定怎么收</strong><p>要果实时直接采收。要把成熟丰硕或奇异留作果王材料时，用铲子挖出整株。</p></li>
+        </ol>
+      </section>
+
+      <section id="neighbors">
+        <div class="section-heading"><h2>丰硕、奇异、果王怎么判定</h2><p>A、B、C 表示不同品种。描边格是示例里要观察的那一株。</p></div>
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>丰硕 · 同种集中</h3>
+            <div class="pattern" role="img" aria-label="三乘三全种 A，中心 A 有八株同种邻株">
+              <span class="pattern-cell" data-crop="a">A</span><span class="pattern-cell" data-crop="a">A</span><span class="pattern-cell" data-crop="a">A</span>
+              <span class="pattern-cell" data-crop="a">A</span><span class="pattern-cell center" data-crop="a">A</span><span class="pattern-cell" data-crop="a">A</span>
+              <span class="pattern-cell" data-crop="a">A</span><span class="pattern-cell" data-crop="a">A</span><span class="pattern-cell" data-crop="a">A</span>
+            </div>
+            <p>看中心 A 周围一圈，斜角也算。这个例子有 <strong>8 株同种邻株</strong>，适合集中刷丰硕。</p>
+          </article>
+          <article class="content-card">
+            <h3>奇异 · 不同品种混种</h3>
+            <div class="pattern" role="img" aria-label="三乘三，中心 A 被 B 和 C 围住，有八株异种邻株">
+              <span class="pattern-cell" data-crop="b">B</span><span class="pattern-cell" data-crop="c">C</span><span class="pattern-cell" data-crop="b">B</span>
+              <span class="pattern-cell" data-crop="c">C</span><span class="pattern-cell center" data-crop="a">A</span><span class="pattern-cell" data-crop="c">C</span>
+              <span class="pattern-cell" data-crop="b">B</span><span class="pattern-cell" data-crop="c">C</span><span class="pattern-cell" data-crop="b">B</span>
+            </div>
+            <p>中心 A 有 <strong>8 株异种邻株</strong>，来自 B、C 两种。普通苗的邻格也可以同时有同种和异种。</p>
+          </article>
+          <article class="content-card">
+            <h3>梦幻果王 · 同品种凑一对</h3>
+            <div class="pattern" style="--pattern-cols:2" role="img" aria-label="二乘二果王候选，左上为丰硕，右下为奇异，其余是同品种苗">
+              <span class="pattern-cell" data-kind="large">丰</span><span class="pattern-cell" data-kind="seed">苗</span>
+              <span class="pattern-cell" data-kind="seed">苗</span><span class="pattern-cell" data-kind="odd">奇</span>
+            </div>
+            <p>先确认已解锁果王。一个 2×2 内放同品种的<strong>成熟丰硕、成熟奇异各一株，再补两株苗</strong>。果王成功时会占用这四格。</p>
+          </article>
+        </div>
+        <p class="note-box">九宫格示例显示邻株条件。游戏实际出率缺少公开公式，规划器用相对布局分来比较种法。</p>
+      </section>
+
+      <section id="care">
+        <div class="section-heading"><h2>肥料和稻草人</h2></div>
+        <div class="content-grid">
+          <article class="content-card"><h3>速生促根肥</h3><p>优先给两天成熟的果王苗，或想早点收的慢周期作物。一天成熟的作物已经达到最短周期。</p></article>
+          <article class="content-card"><h3>精品提质肥</h3><p>用于提高品质。社区攻略也推荐用于一天成熟的果王苗和需要刷变异的作物。</p></article>
+          <article class="content-card"><h3>硕果累累肥</h3><p>适合准备直接收果时使用，能提高单株多果的机会。也适合用普通苗刷问苗任务收获量。</p></article>
+        </div>
+        <p class="note-box">守耕稻草人可放田边或未种植的空位，最多值守 30 块相连田地。规划器会比较多个落点，游戏里的黄虚线可用来核对实际范围。<a href="index.html#planner">打开田地规划</a></p>
+      </section>
+
+      <section class="content-card" id="cycles">
+        <div class="section-heading"><h2>常见作物成熟周期</h2><p>按客户端图鉴整理。游戏版本变化时，可在规划器中手动修改天数。</p></div>
+        <div class="table-frame">
+          <table><thead><tr><th scope="col">首茬成熟</th><th scope="col">可收轮数</th><th scope="col">作物</th></tr></thead><tbody id="crop-cycles"></tbody></table>
+        </div>
+        <p><a class="source-link" href="guides.html">看带田地图的种植攻略 →</a></p>
+      </section>
+    </main>
+    <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
+  </div>
+</body>
+</html>
