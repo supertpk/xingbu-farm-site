@@ -200,7 +200,7 @@
     editingLayout = false;
     const goal = [...form.querySelectorAll('[name="goal"]')].find((input) => input.value === saved.goal);
     (goal || form.querySelector('[value="king"]')).checked = true;
-    const balance = saved.kingBalance === 'counts' ? 'counts' : 'variants';
+    const balance = ['counts', 'inventory'].includes(saved.kingBalance) ? saved.kingBalance : 'variants';
     form.querySelector(`[name="king-balance"][value="${balance}"]`).checked = true;
     fertilizerGoal = ['speed', 'yield'].includes(saved.fertilizerGoal) ? saved.fertilizerGoal : 'quality';
     $('fertilizer-goal').value = fertilizerGoal;
@@ -713,10 +713,19 @@
     const outside = $('outside-king');
     outside.hidden = config.goal !== 'king';
     const balanceSummary = $('balance-summary');
-    balanceSummary.hidden = config.goal !== 'balance';
+    const balanceEnabled = config.goal === 'balance'
+      || (config.goal === 'king' && config.kingBalance === 'inventory');
+    balanceSummary.hidden = !balanceEnabled;
     if (!balanceSummary.hidden) {
       const forecast = next.metrics.balanceForecast;
-      balanceSummary.textContent = `采收后配平参考 · 当前库存（含移栽株）丰硕 ${forecast.largeInventory} / 奇异 ${forecast.oddInventory} · 明日成熟苗 ${forecast.tomorrowMatureSeeds} 株 · 估算新增 丰硕 +${forecast.tomorrowLargePotential} / 奇异 +${forecast.tomorrowOddPotential} · 采收后估值 丰硕 ${forecast.projectedLarge} / 奇异 ${forecast.projectedOdd}，相差 ${forecast.projectedGap}。按本次播种、图鉴周期和速生肥设置估算，未输入在田生长进度；新增值是相对机会，不是保证株数或实际出率。`;
+      $('balance-summary-text').textContent = `${forecast.kingPriority ? '果王优先后逐作物配平' : '不优先果王，逐作物配平'} · 每行展示一种作物。当前库存包含可移栽整株${forecast.kingPriority ? '，果王候选占用的熟株已从余额中扣除' : ''}。明日成熟苗 ${forecast.tomorrowMatureSeeds} 株 · 逐作物差值合计 ${forecast.inventoryGap}。估值按本次播种、图鉴周期和速生肥设置计算；游戏未公开实际出率，新增机会不代表保证株数。`;
+      $('balance-crop-rows').replaceChildren(...forecast.crops.map((crop) => {
+        const row = element('p', 'balance-crop-row');
+        const kingUse = crop.kingLargeUsed || crop.kingOddUsed
+          ? ` · 果王占用丰 ${crop.kingLargeUsed} / 奇 ${crop.kingOddUsed}` : '';
+        row.textContent = `${crop.name} · 当前丰 ${crop.largeInventory} / 奇 ${crop.oddInventory}${kingUse} · 明日新增估值 +${crop.tomorrowLargePotential} / +${crop.tomorrowOddPotential}（${crop.tomorrowMatureSeeds} 株苗）· 采收后丰 ${crop.projectedLarge} / 奇 ${crop.projectedOdd}，差 ${crop.projectedGap}`;
+        return row;
+      }));
     }
     if (!outside.hidden) {
       const { seedCount, largeEligible, oddEligible, bothEligible, largeScore, oddScore } = next.outsideKing;

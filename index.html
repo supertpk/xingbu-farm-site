@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星布谷地种植指南 · 谷地种植簿</title>
   <meta name="description" content="从种植规划到鱼虫收集、星海旅行与友邻生活，整理星布谷地攻略与分享内容。">
-  <link rel="stylesheet" href="styles.css?v=20261212">
-  <link rel="stylesheet" href="pages.css?v=20261212">
+  <link rel="stylesheet" href="styles.css?v=20261212c">
+  <link rel="stylesheet" href="pages.css?v=20261212c">
   <script defer src="data.js?v=20261211b"></script>
-  <script defer src="planner.js?v=20261212b"></script>
-  <script defer src="app.js?v=20261212b"></script>
+  <script defer src="planner.js?v=20261212c"></script>
+  <script defer src="app.js?v=20261212c"></script>
 </head>
 <body>
   <div class="shell">
@@ -49,7 +49,7 @@
               <legend>优先目标</legend>
               <label class="goal-option"><input type="radio" name="goal" value="king" checked><span>梦幻果王</span></label>
               <label class="goal-option"><input type="radio" name="goal" value="balanced"><span>丰硕和奇异兼顾<small>综合提高两项，不强求分数接近</small></span></label>
-              <label class="goal-option"><input type="radio" name="goal" value="balance"><span>明日产出配平<small>按全部作物的当前库存与明日成熟苗估值配平</small></span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="balance"><span>不优先果王，逐作物配平<small>每种作物分别比较采收后的丰硕、奇异库存</small></span></label>
               <label class="goal-option"><input type="radio" name="goal" value="large"><span>丰硕</span></label>
               <label class="goal-option"><input type="radio" name="goal" value="odd"><span>奇异</span></label>
             </fieldset>
@@ -57,6 +57,7 @@
               <legend>果王优先后兼顾</legend>
               <label class="goal-option"><input type="radio" name="king-balance" value="counts"><span>各品种数量接近<small>全田合计，包含播种和移栽株</small></span></label>
               <label class="goal-option"><input type="radio" name="king-balance" value="variants" checked><span>丰硕和奇异机会接近<small>比较果王区外幼苗的估算评分</small></span></label>
+              <label class="goal-option"><input type="radio" name="king-balance" value="inventory"><span>果王后逐作物配平<small>先留果王材料，再分别平衡各作物库存</small></span></label>
             </fieldset>
             <details class="settings-details">
               <summary>果王解锁、重点作物和田形</summary>
@@ -90,7 +91,10 @@
               </div>
             </div>
             <div class="stats" id="stats" aria-live="polite"></div>
-            <p class="balance-summary" id="balance-summary" aria-live="polite" hidden></p>
+            <section class="balance-summary" id="balance-summary" aria-label="丰硕与奇异库存估算" hidden>
+              <p class="balance-summary-text" id="balance-summary-text" aria-live="polite"></p>
+              <div class="balance-crop-rows" id="balance-crop-rows"></div>
+            </section>
             <p class="outside-king" id="outside-king" hidden></p>
             <div class="board-frame" id="board-frame"><div id="board" class="board" aria-label="田地坐标图"></div></div>
             <div class="legend" id="legend" aria-label="播种图图例"></div>
@@ -125,7 +129,7 @@
           <summary>排布怎么算，游戏规则和资料从哪里来</summary>
           <div class="rules-content">
             <p><strong>丰硕和奇异。</strong>以单株为中心，数 3×3 九宫格外围一圈的作物，含四个斜角。热图显示实际邻株数。同品种邻株支持丰硕，其他品种邻株支持奇异。同一株可以同时有这两种邻株。果王优先会先保留候选，再兼顾果王区外两种邻株条件。</p>
-            <p><strong>相对布局分与明日产出配平。</strong>布局分用邻株模型除以八邻格下的理论上限，再换算到 100 分，只用于比较种法。配平模式把你填的成熟整株库存作为基数，再估算按生长天数和速生肥设置能在明天成熟的幼苗，优先缩小采收后丰硕与奇异总量的差。当前没有在田生长进度输入，因此按本次播种计算，只计入一天成熟作物和使用速生肥后一天成熟的两天作物。游戏实际出率没有公开公式，新增机会值不代表确定株数或真实概率。</p>
+            <p><strong>相对布局分与明日产出配平。</strong>布局分用邻株模型除以八邻格下的理论上限，再换算到 100 分，只用于比较种法。配平模式会对每种作物分别比较采收后的丰硕、奇异库存，不跨作物相加。果王优先时先留出可用的果王材料，再配平剩余库存和明日成熟苗。当前没有在田生长进度输入，因此按本次播种计算，只计入一天成熟作物和使用速生肥后一天成熟的两天作物。游戏实际出率没有公开公式，新增机会值不代表确定株数或真实概率。</p>
             <p><strong>梦幻果王。</strong>成熟丰硕、成熟奇异、两株待成熟苗必须同品种，位于同一个 2×2。成熟株可以在边上相邻，也可以斜放。中间按丰硕和奇异交替排，上下播同品种苗，就会出现重叠候选。果王成功会占四格并消耗区内植株，重叠位置共用材料。部分攻略写问苗达到 6 级，有攻略配图显示完成 6 级问卷后才领到解锁奖励，建议以游戏显示的解锁状态为准。</p>
             <p><strong>稻草人。</strong>规划器逐个比较田图外第一圈和田图中没有种植的空位。每处沿相连田格估算覆盖，最多 30 格。覆盖计入丰硕和奇异的排布评分。「稻草人」图层用黄虚线显示建议位置的覆盖范围，可另用紫虚线对照游戏里的实测范围。</p>
             <p><strong>作物周期。</strong>默认采用客户端资料里的图鉴天数。旧教程和当前游戏可能有差异，实际用你填入的天数。复收轮数单列，成熟天数不换算成现实分钟。</p>
