@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星布谷地种植指南 · 谷地种植簿</title>
   <meta name="description" content="从种植规划到鱼虫收集、星海旅行与友邻生活，整理星布谷地攻略与分享内容。">
-  <link rel="stylesheet" href="styles.css?v=20261212c">
-  <link rel="stylesheet" href="pages.css?v=20261212c">
-  <script defer src="data.js?v=20261211b"></script>
-  <script defer src="planner.js?v=20261212c"></script>
-  <script defer src="app.js?v=20261212c"></script>
+  <link rel="icon" href="favicon.ico?v=20261212d" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261212d">
+  <link rel="stylesheet" href="pages.css?v=20261212d">
+  <script defer src="data.js?v=20261212d"></script>
+  <script defer src="planner.js?v=20261212d"></script>
+  <script defer src="app.js?v=20261212d"></script>
 </head>
 <body>
   <div class="shell">
@@ -22,10 +23,11 @@
     <main class="page" id="top">
       <section class="hero home-hero">
         <div class="hero-content">
-          <p class="eyebrow">种植指南 · 玩家经验 · 田地规划</p>
+          <p class="eyebrow">《星布谷地》玩家自制 · 种植规划工具</p>
           <h1>让每一格田<br>都有个好收成</h1>
-          <p class="hero-copy">从一株新苗开始，学会培育丰硕与奇异，布置梦幻果王，也留下这片谷地的种植故事。</p>
-          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="guides.html">逛逛玩家攻略</a></div>
+          <p class="hero-copy">填写田格和作物库存，直接生成播种图。每格种什么、哪里施肥、果王怎么摆，都能在图上查看。</p>
+          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="#planning-method">查看排布依据</a></div>
+          <p class="home-course-credit">《生成式人工智能及编程实践 2026年秋学期》</p>
         </div>
         <figure class="home-hero-photo"><img src="assets/gallery/first-sprout.webp" alt="谷地朋友们围着刚刚探出头的新苗合影" fetchpriority="high"><figcaption><span>今天的发现</span><strong>一株新苗，也是一段新故事</strong></figcaption></figure>
       </section>
@@ -36,6 +38,7 @@
         <span class="snapshot-note">从自己的田，到大家分享的收成</span>
       </section>
       <div id="planner" class="workspace">
+        <p class="planner-terms"><span><strong>丰硕</strong> · 同品种邻株有利</span><span><strong>奇异</strong> · 不同品种邻株有利</span><span><strong>梦幻果王</strong> · 2×2 同品种的 1 丰硕、1 奇异、2 株苗</span></p>
         <aside class="controls" aria-label="排布设置">
           <form id="planner-form" class="panel">
             <h2 class="panel-title">我的田地</h2>
@@ -125,17 +128,41 @@
         <h2>三种肥料怎么撒</h2>
         <p class="panel-copy">同一茬作物只施一次肥，按你这一茬的目标选。</p>
         <div class="guide-grid" id="fertilizer-list"></div>
-        <details class="rules">
-          <summary>排布怎么算，游戏规则和资料从哪里来</summary>
-          <div class="rules-content">
-            <p><strong>丰硕和奇异。</strong>以单株为中心，数 3×3 九宫格外围一圈的作物，含四个斜角。热图显示实际邻株数。同品种邻株支持丰硕，其他品种邻株支持奇异。同一株可以同时有这两种邻株。果王优先会先保留候选，再兼顾果王区外两种邻株条件。</p>
-            <p><strong>相对布局分与明日产出配平。</strong>布局分用邻株模型除以八邻格下的理论上限，再换算到 100 分，只用于比较种法。配平模式会对每种作物分别比较采收后的丰硕、奇异库存，不跨作物相加。果王优先时先留出可用的果王材料，再配平剩余库存和明日成熟苗。当前没有在田生长进度输入，因此按本次播种计算，只计入一天成熟作物和使用速生肥后一天成熟的两天作物。游戏实际出率没有公开公式，新增机会值不代表确定株数或真实概率。</p>
-            <p><strong>梦幻果王。</strong>成熟丰硕、成熟奇异、两株待成熟苗必须同品种，位于同一个 2×2。成熟株可以在边上相邻，也可以斜放。中间按丰硕和奇异交替排，上下播同品种苗，就会出现重叠候选。果王成功会占四格并消耗区内植株，重叠位置共用材料。部分攻略写问苗达到 6 级，有攻略配图显示完成 6 级问卷后才领到解锁奖励，建议以游戏显示的解锁状态为准。</p>
-            <p><strong>稻草人。</strong>规划器逐个比较田图外第一圈和田图中没有种植的空位。每处沿相连田格估算覆盖，最多 30 格。覆盖计入丰硕和奇异的排布评分。「稻草人」图层用黄虚线显示建议位置的覆盖范围，可另用紫虚线对照游戏里的实测范围。</p>
-            <p><strong>作物周期。</strong>默认采用客户端资料里的图鉴天数。旧教程和当前游戏可能有差异，实际用你填入的天数。复收轮数单列，成熟天数不换算成现实分钟。</p>
-            <ul id="sources"></ul>
-          </div>
-        </details>
+      </section>
+      <section class="guide-section" id="planning-method" aria-labelledby="planning-method-title">
+        <h2 id="planning-method-title">排布怎么算</h2>
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>看九宫格邻株和稻草人</h3>
+            <p>每株数周围八格，含四个斜角。热图显示实际邻株数。规划器比较田外第一圈和田内空位，沿相连田格估算稻草人覆盖，最多 30 格。可在稻草人图层标出游戏里的实际范围。</p>
+          </article>
+          <article class="content-card">
+            <h3>明天的库存逐品种配平</h3>
+            <p>给每种作物分别算现有库存与新增机会。成熟天数默认用图鉴值，可手动修改。按本次播种计，一天苗和用速生肥后一天成熟的两天苗纳入明日估算。布局分满分 100，游戏实际出率尚无公开公式。</p>
+          </article>
+          <article class="content-card">
+            <h3>果王用同品种的四株</h3>
+            <p>在 2×2 放成熟丰硕、成熟奇异各一株，再补两株苗。熟株可并排或对角放。果王成功会消耗区内作物，重叠候选共用材料。果王优先配平先预留互不重叠的候选，解锁状态以游戏为准。</p>
+          </article>
+        </div>
+        <section class="content-card planning-sources" aria-labelledby="sources-title">
+          <h3 id="sources-title">规则和数据来源</h3>
+          <ul class="planning-source-list" id="sources">
+            <li>游戏内生活指南截图 · 丰硕、奇异、梦幻果王</li>
+            <li><a href="https://www.miyoushe.com/planet/article/80133043" target="_blank" rel="noopener noreferrer">米游社 · 公测种植总攻略（参考施肥建议）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/80068370" target="_blank" rel="noopener noreferrer">米游社 · 公测果王和花王种法（育种与移栽示意）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78996205" target="_blank" rel="noopener noreferrer">米游社 · 连接测试果王技巧（八向判定、错峰施肥）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78757924" target="_blank" rel="noopener noreferrer">米游社 · 星布谷地种植学（果王拼法）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78520476" target="_blank" rel="noopener noreferrer">米游社 · 如何种出梦幻果王（斜放、交替排布、问苗解锁图）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78486544" target="_blank" rel="noopener noreferrer">米游社 · 种植与施肥布局（邻株相对计分示例）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78318788" target="_blank" rel="noopener noreferrer">米游社 · 如何种出果王和稀有花种（旧版布局图解）</a></li>
+            <li><a href="https://github.com/devilr33f/CozyGameData/blob/d48750ddc4ca6590b1c0c83c4035865b2865247b/ExcelBinOutput/BCropPlantCfg.json" target="_blank" rel="noopener noreferrer">客户端配置镜像 · 作物生长与收获轮次</a></li>
+            <li><a href="https://github.com/Eleiyas/HYG-Data/blob/HEAD/Assets/MoleRes/Rel/SRes/MiHoYoBinData/Lua/UI/Codex/Module/CodexPlantViewStrategy.lua#L349" target="_blank" rel="noopener noreferrer">星布谷地客户端资料镜像 · 图鉴对成熟天数的读取方式</a></li>
+            <li><a href="https://github.com/devilr33f/CozyGameData/blob/d48750ddc4ca6590b1c0c83c4035865b2865247b/ExcelBinOutput/BCropGradeCfg.json" target="_blank" rel="noopener noreferrer">客户端配置镜像 · 丰硕、奇异与果王权重条件</a></li>
+            <li><a href="https://github.com/Eleiyas/HYG-Data/blob/HEAD/Assets/MoleRes/Rel/SRes/MiHoYoBinData/Data/TextMap/zh-CN/KM_UIStaticTextMap.json" target="_blank" rel="noopener noreferrer">客户端界面文字 · 稻草人值守上限 30 格</a></li>
+            <li><a href="https://github.com/architect9331/MaaPetit/blob/main/client/src/utils/cropPlanting.ts#L115" target="_blank" rel="noopener noreferrer">MaaPetit · 肥料效果资料整理</a></li>
+          </ul>
+        </section>
       </section>
       <nav class="page-directory" aria-label="探索其他页面">
         <a href="basics.html"><strong>种植基础</strong><span>认清邻株、稻草人和三类肥料。</span></a>

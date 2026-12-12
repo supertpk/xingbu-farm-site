@@ -19,8 +19,10 @@
   const save = byId("share-save");
   const clear = byId("share-clear");
   const download = byId("share-download");
+  const exampleDownload = byId("download-example-card");
+  const exampleFileHelp = byId("share-example-file-help");
   const live = byId("share-status");
-  const previewEmpty = byId("share-preview-empty");
+  const examplePreview = byId("share-example-preview");
   const preview = byId("share-card-preview");
   const gallery = byId("share-gallery-grid");
   const galleryEmpty = byId("share-gallery-empty");
@@ -215,16 +217,16 @@
   }
 
   function updatePreview() {
-    if (!draftImage) {
-      preview.hidden = true;
-      previewEmpty.hidden = false;
-      return;
+    if (draftImage) {
+      const entry = entryForDraft();
+      drawCard(preview, draftImage.element, entry);
+      preview.setAttribute("aria-label", "收成卡预览：" + entry.title);
     }
-    const entry = entryForDraft();
-    drawCard(preview, draftImage.element, entry);
-    preview.setAttribute("aria-label", "收成卡预览：" + entry.title);
-    preview.hidden = false;
-    previewEmpty.hidden = true;
+    preview.hidden = !draftImage;
+    examplePreview.hidden = Boolean(draftImage);
+    download.hidden = !draftImage;
+    exampleDownload.hidden = Boolean(draftImage);
+    exampleFileHelp.hidden = Boolean(draftImage) || location.protocol !== "file:";
   }
 
   function updateActions(pending = false) {
@@ -357,27 +359,6 @@
     }
   }
 
-  byId("download-example-card")?.addEventListener("click", async () => {
-    const imageElement = document.querySelector(".share-showcase img");
-    if (!imageElement) return;
-    try {
-      const image = await imageAt(imageElement.currentSrc || imageElement.src);
-      const entry = {
-        title: "第一株破土的新苗",
-        crop: "谷地日常",
-        note: "一株小苗，也是一段新故事。",
-        created: "2026-12-04T10:11:31+08:00",
-      };
-      const canvas = document.createElement("canvas");
-      canvas.width = preview.width;
-      canvas.height = preview.height;
-      drawCard(canvas, image, entry);
-      downloadCard(entry, canvas, galleryLive);
-    } catch (error) {
-      announce(galleryLive, error.message, true);
-    }
-  });
-
   file.addEventListener("change", () => {
     selectFile(file.files[0]);
     file.value = "";
@@ -426,5 +407,12 @@
     announce(live, "已保存到本机相册。");
   });
 
+  if (location.protocol === "file:") {
+    exampleDownload.removeAttribute("download");
+    exampleDownload.target = "_blank";
+    exampleDownload.rel = "noopener";
+    exampleDownload.textContent = "打开示例 PNG";
+    exampleFileHelp.hidden = false;
+  }
   renderGallery();
 })();

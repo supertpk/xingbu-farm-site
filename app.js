@@ -33,14 +33,6 @@
     return node;
   }
 
-  function addLink(parent, { title, url }) {
-    const link = element('a', '', title);
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    parent.append(link);
-  }
-
   function setCropColor(node, index) {
     const cycle = Math.floor(index / colors.length);
     if (cycle) {
@@ -756,12 +748,6 @@
       card.dataset.tone = item.tone;
       card.append(element('span', 'guide-icon', item.icon), element('h3', '', item.name), element('p', '', item.effect), element('p', '', item.advice));
       return card;
-    }));
-    $('sources').replaceChildren(...data.sources.map((source) => {
-      const li = element('li');
-      if (source.url) addLink(li, source);
-      else li.textContent = source.title;
-      return li;
     }));
   }
 

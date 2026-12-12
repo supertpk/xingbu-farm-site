@@ -52,6 +52,9 @@
 .home-hero .hero-links { gap: .6rem; }
 .home-hero .home-primary-link { border-color: #e4c979; background: #e4c979; color: #283a2d; }
 .home-hero .home-primary-link:hover { border-color: #f2dfa0; background: #f2dfa0; }
+.home-course-credit { width: fit-content; margin-top: 1.2rem; padding-top: .6rem; border-top: 1px solid #b5c2a45e; color: #edf0df; font-size: .9375rem; }
+.planner-terms { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: .25rem 1rem; margin-bottom: -.45rem; padding: .65rem .9rem; border: 1px solid #d9deca; border-radius: 10px; background: #eef0df; color: #485642; font-size: .88rem; }
+.planner-terms strong { color: var(--green-dark); }
 .home-hero-photo { position: relative; z-index: 1; align-self: stretch; min-height: 280px; overflow: hidden; border: 1px solid #d9d19b66; border-radius: 20px; background: #506c4b; box-shadow: 0 17px 52px #14271b70; }
 .home-hero-photo::after { position: absolute; inset: 38% 0 0; background: linear-gradient(transparent, #14271bd9); content: ""; pointer-events: none; }
 .home-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
@@ -129,6 +132,14 @@
 .pattern-cell[data-kind="seed"] { border-style: dashed; }
 .pattern-cell:is(.center, [data-center="true"], [data-kind="center"]) { z-index: 1; outline: 2px solid var(--green-dark); outline-offset: 1px; }
 .pattern-grid figcaption { grid-column: 1 / -1; max-width: 27rem; color: var(--muted); font-size: .75rem; }
+.guide-hero-diagram { display: grid; justify-items: center; gap: .8rem; width: 100%; margin: 0; padding: 1.25rem; border: 1px solid #838f6e; border-radius: 18px; background: #283e30; }
+.guide-hero-diagram .pattern { gap: .5rem; margin: 0; }
+.guide-hero-diagram .pattern-cell { width: clamp(3.7rem, 8vw, 5.5rem); font-size: clamp(1rem, 2vw, 1.4rem); }
+.guide-hero-diagram figcaption { color: #edf0df; font-size: .875rem; }
+.planning-sources { margin-top: .9rem; }
+.planning-source-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); column-gap: 1.5rem; row-gap: .32rem; margin-top: .5rem; }
+.planning-source-list li + li { margin-top: 0; }
+.planning-source-list a { overflow-wrap: anywhere; }
 
 .source-card blockquote { margin: .65rem 0 .8rem; padding: .5rem .7rem; border-inline-start: 3px solid #a6ac81; border-radius: 0 5px 5px 0; background: #f1f1e4; color: #4f5b48; font-size: .85rem; line-height: 1.64; }
 .source-card .source-meta { margin-bottom: .22rem; color: #53664a; font-size: .76rem; font-weight: 680; }
@@ -192,7 +203,7 @@
 .showcase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
 .showcase-actions a, .showcase-actions button { margin-top: 0; }
 
-.assignment-watermark { margin: 0 auto; width: min(100% - 32px, 1320px); padding: 0 0 1.2rem; text-align: center; color: #596853; font-size: .79rem; font-weight: 660; letter-spacing: .035em; }
+.assignment-watermark { width: min(100% - 24px, 1320px); margin: 0 auto 1.1rem; padding: .7rem .85rem; border: 1px solid #d7dcc9; border-radius: 8px; background: #e9eee1; color: #304832; text-align: center; font-size: .9375rem; font-weight: 700; }
 
 .subpage-hero { margin: clamp(1.3rem, 4vw, 2.6rem) 0 clamp(1rem, 3vw, 1.55rem); }
 .subpage-hero h1 { color: var(--green-dark); font-size: clamp(2rem, 4.8vw, 3.35rem); font-weight: 800; letter-spacing: -.06em; line-height: 1.12; }
@@ -237,8 +248,9 @@
 .share-upload-empty > span { color: var(--muted); font-size: .79rem; }
 .share-upload-image { display: block; width: 100%; max-height: 225px; object-fit: contain; }
 .share-form-actions, .share-preview-actions, .share-entry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.share-preview-actions a { display: inline-flex; align-items: center; text-decoration: none; }
 .share-form-actions .run-button { width: auto; margin-top: 0; }
-.share-preview-empty, .share-gallery-empty {
+.share-gallery-empty {
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px dashed #c9cebd;
   border-radius: 11px;
@@ -248,7 +260,6 @@
   line-height: 1.65;
   text-align: center;
 }
-.share-preview-empty { margin-bottom: .75rem; }
 .share-card-preview { display: block; width: 100%; height: auto; margin-bottom: .75rem; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); }
 .share-gallery { margin-top: clamp(1rem, 3vw, 1.5rem); }
 .share-gallery-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-bottom: .75rem; }

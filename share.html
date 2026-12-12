@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="把星布谷地的收成照片做成可以保存和分享的图片卡。">
   <title>收获分享 · 谷地种植簿</title>
-  <link rel="stylesheet" href="styles.css?v=20261211b">
-  <link rel="stylesheet" href="pages.css?v=20261211b">
-  <script defer src="share.js?v=20261211b"></script>
+  <link rel="icon" href="favicon.ico?v=20261212d" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261212d">
+  <link rel="stylesheet" href="pages.css?v=20261212d">
+  <script defer src="share.js?v=20261212d"></script>
 </head>
 <body>
   <div class="shell">
@@ -53,17 +54,18 @@
         </section>
         <section class="panel share-preview" aria-labelledby="preview-title">
           <h2 class="panel-title" id="preview-title">图片卡预览</h2>
-          <div class="share-preview-empty" id="share-preview-empty"><p>选图后，这里会显示完整的收成卡。</p></div>
+          <img class="share-card-preview" id="share-example-preview" src="assets/gallery/first-sprout-card.png" width="1080" height="1240" alt="收成卡示例：第一株破土的新苗。谷地朋友围着刚出土的小苗合影。">
           <canvas class="share-card-preview" id="share-card-preview" width="1080" height="1240" role="img" aria-label="收成卡预览" hidden></canvas>
           <div class="share-preview-actions">
-            <button class="secondary-button" id="share-download" type="button" disabled>下载 PNG</button>
-            <p class="panel-copy">下载后即可把图片发给朋友。</p>
+            <a class="secondary-button" id="download-example-card" href="assets/gallery/first-sprout-card.png" download="第一株破土的新苗.png">下载示例卡 PNG</a>
+            <button class="secondary-button" id="share-download" type="button" disabled hidden>下载 PNG</button>
+            <p class="panel-copy" id="share-example-file-help" hidden>在新标签页打开后，可右键保存示例卡。</p>
           </div>
         </section>
       </div>
       <section class="showcase-section share-showcase" aria-labelledby="sample-title">
         <a class="showcase-photo" href="assets/gallery/first-sprout.webp" target="_blank" rel="noopener" aria-label="查看网站示例收成照片"><img src="assets/gallery/first-sprout.webp" alt="一株小苗刚刚破土，谷地朋友围在旁边合影" loading="lazy"></a>
-        <div class="showcase-content"><p class="demo-label">公开示例 · 谷地收成相册</p><h2 id="sample-title">第一株破土的新苗</h2><p>这张示例照片供访客查看和下载。你选择的私人照片只保存在当前浏览器；制作分享卡后下载 PNG，即可发给朋友。</p><div class="showcase-actions"><a href="assets/gallery/first-sprout.webp" download="谷地种植簿-第一株新苗.webp">下载示例照片</a><button class="secondary-button" id="download-example-card" type="button">下载示例分享卡 PNG</button></div></div>
+        <div class="showcase-content"><p class="demo-label">公开示例 · 谷地收成相册</p><h2 id="sample-title">第一株破土的新苗</h2><p>谷地朋友和刚出土的新苗合影。</p><div class="showcase-actions"><a href="assets/gallery/first-sprout.webp" download="谷地种植簿-第一株新苗.webp">下载示例原图</a></div></div>
       </section>
       <section class="panel share-gallery" aria-labelledby="gallery-title">
         <div class="share-gallery-heading">
@@ -76,6 +78,7 @@
       </section>
     </main>
     <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
+    <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
   </div>
 </body>
 </html>

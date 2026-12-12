@@ -457,12 +457,6 @@ legend { margin-bottom: .45rem; padding: 0; color: var(--green-dark); font-size:
 .guide-card :is(p, ul, ol) { color: var(--muted); font-size: .83rem; line-height: 1.65; }
 .guide-card p + p { margin-top: .5rem; }
 .guide-card :is(ul, ol) { margin: .5rem 0 0; padding-inline-start: 1.1rem; }
-.rules { margin-top: .75rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #eeefe3; color: var(--muted); font-size: .83rem; }
-.rules summary { color: var(--green-dark); font-weight: 760; }
-.rules[open] summary { margin-bottom: .65rem; }
-.rules-content p + p { margin-top: .5rem; }
-.rules :is(ul, ol) { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
-.rules li + li { margin-top: .27rem; }
 footer { width: min(100% - 64px, 1320px); margin: 1.6rem auto 0; padding: 1rem 0 1.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .73rem; }
 
 @media (max-width: 1060px) {
