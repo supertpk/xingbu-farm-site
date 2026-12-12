@@ -24,6 +24,7 @@
   const live = byId("share-status");
   const examplePreview = byId("share-example-preview");
   const preview = byId("share-card-preview");
+  const deviceCards = byId("device-cards");
   const gallery = byId("share-gallery-grid");
   const galleryEmpty = byId("share-gallery-empty");
   const galleryLive = byId("share-gallery-status");
@@ -52,7 +53,7 @@
       return Array.isArray(entries) ? entries.filter(isSavedCard).slice(0, LIMIT) : [];
     } catch {
       storageAccessible = false;
-      announce(galleryLive, "当前页面无法读取本机相册。仍可下载图片卡。", true);
+      announce(galleryLive, "无法读取此设备保存的卡片。仍可下载图片卡。", true);
       return [];
     }
   }
@@ -313,9 +314,9 @@
   }
 
   function removeEntry(entry) {
-    if (!window.confirm("从本机相册删除「" + entry.title + "」？")) return;
+    if (!window.confirm("从此设备删除「" + entry.title + "」？")) return;
     if (!persist(entries.filter((saved) => saved.id !== entry.id))) {
-      announce(galleryLive, "无法修改相册，请检查浏览器的存储设置。", true);
+      announce(galleryLive, "无法删除卡片，请检查浏览器的存储设置。", true);
       return;
     }
     renderGallery();
@@ -327,7 +328,7 @@
     gallery.hidden = !entries.length;
     galleryEmpty.hidden = !!entries.length;
     storageInfo.textContent = storageAccessible
-      ? "已保存 " + entries.length + " / " + LIMIT + " 张。照片仅保存在当前浏览器。"
+      ? "已保存 " + entries.length + " / " + LIMIT + " 张，仅当前浏览器可见。"
       : "当前浏览器限制了页面存储。";
     for (const entry of entries) {
       const card = create("article", "share-entry");
@@ -390,7 +391,7 @@
     if (!draftImage || save.disabled) return;
     const draft = entryForDraft();
     if (entries.some((entry) => ["title", "crop", "note", "created", "image"].every((key) => entry[key] === draft[key]))) {
-      announce(live, "这张卡片已保存在本机相册。");
+      announce(live, "这张卡片已保存在此设备。");
       return;
     }
     if (entries.length >= LIMIT) {
@@ -404,7 +405,8 @@
       return;
     }
     renderGallery();
-    announce(live, "已保存到本机相册。");
+    deviceCards.open = true;
+    announce(live, "已保存到此设备。");
   });
 
   if (location.protocol === "file:") {

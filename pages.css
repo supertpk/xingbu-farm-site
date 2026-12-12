@@ -199,9 +199,6 @@
 .showcase-content p { max-width: 35rem; margin-top: .45rem; color: #61705c; font-size: .86rem; line-height: 1.7; }
 .showcase-content a { display: inline-flex; margin-top: .7rem; padding: .48rem .72rem; border-radius: 7px; background: #344f3a; color: #fff9e8; font-size: .79rem; font-weight: 720; text-decoration: none; }
 .showcase-content .demo-label { margin: 0 0 .3rem; color: #9c702c; font-size: .71rem; font-weight: 800; letter-spacing: .1em; }
-.share-showcase { margin-top: 1rem; }
-.showcase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
-.showcase-actions a, .showcase-actions button { margin-top: 0; }
 
 .assignment-watermark { width: min(100% - 24px, 1320px); margin: 0 auto 1.1rem; padding: .7rem .85rem; border: 1px solid #d7dcc9; border-radius: 8px; background: #e9eee1; color: #304832; text-align: center; font-size: .9375rem; font-weight: 700; }
 
@@ -209,8 +206,20 @@
 .subpage-hero h1 { color: var(--green-dark); font-size: clamp(2rem, 4.8vw, 3.35rem); font-weight: 800; letter-spacing: -.06em; line-height: 1.12; }
 .subpage-hero :is(.hero-copy, .subpage-copy) { max-width: 50rem; margin-top: .62rem; color: var(--muted); font-size: .92rem; }
 .share-workspace { display: grid; grid-template-columns: minmax(285px, 1fr) minmax(0, 1.22fr); align-items: start; gap: 16px; }
+.share-page :is(#public-gallery, #submit-photo, #card-editor) { scroll-margin-top: 1rem; }
+.share-page #card-editor { margin-top: clamp(1.4rem, 4vw, 2.5rem); }
+.public-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: clamp(.55rem, 1.4vw, 1rem); }
+.public-photo { display: grid; overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--green-dark); text-decoration: none; box-shadow: var(--shadow); }
+.public-photo:focus-visible { outline-offset: 2px; }
+.public-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e8eadb; }
+.public-photo span { padding: .55rem .68rem; font-size: .85rem; font-weight: 720; }
+.public-photo:hover span { text-decoration: underline; }
+.photo-submission { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.3rem; background: #eef0df; }
+.photo-submission > div { flex: 1 1 25rem; }
+.photo-submission .panel-copy { margin: .27rem 0 0; font-size: .875rem; }
+.photo-submission .run-button { display: inline-flex; width: auto; margin: 0; gap: .35rem; align-items: center; text-decoration: none; }
 .share-form { display: grid; gap: .75rem; }
-.share-form .panel-copy, .share-preview-actions .panel-copy, .share-gallery-heading .panel-copy { margin: 0; }
+.share-form .panel-copy, .share-preview-actions .panel-copy { margin: 0; }
 .share-workspace .panel-title { margin-bottom: .74rem; }
 .share-form textarea {
   width: 100%;
@@ -249,7 +258,6 @@
 .share-upload-image { display: block; width: 100%; max-height: 225px; object-fit: contain; }
 .share-form-actions, .share-preview-actions, .share-entry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 .share-preview-actions a { display: inline-flex; align-items: center; text-decoration: none; }
-.share-form-actions .run-button { width: auto; margin-top: 0; }
 .share-gallery-empty {
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px dashed #c9cebd;
@@ -262,7 +270,8 @@
 }
 .share-card-preview { display: block; width: 100%; height: auto; margin-bottom: .75rem; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); }
 .share-gallery { margin-top: clamp(1rem, 3vw, 1.5rem); }
-.share-gallery-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-bottom: .75rem; }
+.share-gallery summary { color: var(--green-dark); font-size: 1rem; font-weight: 750; }
+.share-gallery > .panel-copy { margin-bottom: .65rem; }
 .share-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: .7rem; }
 .share-entry { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #f9f7ee; }
 .share-entry-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8eadb; }
@@ -299,6 +308,7 @@
   .guide-grid { grid-template-columns: 1fr; }
   .topic-grid { grid-template-columns: 1fr; }
   .showcase-section { grid-template-columns: minmax(0,1fr); }
+  .public-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-snapshot { gap: .65rem 1rem; }
   .home-snapshot .snapshot-note { display: none; }
 }

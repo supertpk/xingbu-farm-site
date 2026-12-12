@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="把星布谷地的收成照片做成可以保存和分享的图片卡。">
+  <meta name="description" content="浏览星布谷地公开相册，投稿游戏照片，或制作并下载自己的收成卡。">
   <title>收获分享 · 谷地种植簿</title>
-  <link rel="icon" href="favicon.ico?v=20261212d" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=20261212d">
-  <link rel="stylesheet" href="pages.css?v=20261212d">
-  <script defer src="share.js?v=20261212d"></script>
+  <link rel="icon" href="favicon.ico?v=20261212e" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261212e">
+  <link rel="stylesheet" href="pages.css?v=20261212e">
+  <script defer src="share.js?v=20261212e"></script>
 </head>
 <body>
   <div class="shell">
@@ -26,13 +26,80 @@
         <div class="hero-content">
           <p class="eyebrow">星布谷地 / 收成相册</p>
           <h1>收获分享</h1>
-          <p class="hero-copy">选一张自己的收成截图，做成可以下载和转发的图片卡。</p>
+          <p class="hero-copy">逛逛星布谷地的公开相册，分享你的田间收获和岛上日常。</p>
+          <div class="hero-links"><a href="#public-gallery">看公开相册</a><a href="#submit-photo">投稿照片</a><a href="#card-editor">制作收成卡</a></div>
         </div>
-        <figure class="home-hero-photo"><img src="assets/gallery/first-sprout.webp" alt="谷地朋友和刚出土的小苗合影" fetchpriority="high"><figcaption><span>谷地日常 · 新苗记录</span><strong>一株新苗，也能留下好故事</strong></figcaption></figure>
-        <div class="hero-stamp" aria-hidden="true"></div>
+        <figure class="home-hero-photo"><img src="assets/gallery/riverside-crops.webp" alt="角色站在河畔菜地旁，田里有金色作物和绿叶" fetchpriority="high"><figcaption><strong>河畔的菜地</strong></figcaption></figure>
       </header>
+      <section id="public-gallery" aria-labelledby="public-gallery-title">
+        <div class="section-heading">
+          <h2 id="public-gallery-title">公开相册</h2>
+          <p>点击任意照片查看大图。</p>
+        </div>
+        <div class="public-photo-grid">
+          <a class="public-photo" href="assets/gallery/riverside-crops.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/riverside-crops.webp" alt="角色站在河边，前景能看到绿叶和金色作物" loading="lazy">
+            <span>河畔的菜地</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/flower-path.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/flower-path.webp" alt="角色站在开满粉色和蓝色花朵的小径上，右侧有一座木桥" loading="lazy">
+            <span>花田小径</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/first-sprout.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/first-sprout.webp" alt="谷地伙伴围着刚破土的小苗合影" loading="lazy">
+            <span>第一株破土的新苗</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/sprout-portrait.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/sprout-portrait.webp" alt="金发角色站在圆形苗圃旁，土里冒出一株青色新芽" loading="lazy">
+            <span>和新芽合影</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/snowy-cottage.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/snowy-cottage.webp" alt="两个角色站在积雪的小屋门前，门旁立着红色信箱" loading="lazy">
+            <span>雪中小屋</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/snowy-path.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/snowy-path.webp" alt="角色在雪地小径上伸出手，身旁站着一只橙色小动物" loading="lazy">
+            <span>雪径上的伙伴</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/snowy-waterfall.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/snowy-waterfall.webp" alt="角色抱着一只橙色小动物站在积雪的瀑布旁" loading="lazy">
+            <span>雪地瀑布</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/starry-plaza.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/starry-plaza.webp" alt="蓝发角色的身后是亮着灯的广场和星空" loading="lazy">
+            <span>星空广场</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/straw-hat.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/straw-hat.webp" alt="戴着宽檐草帽的蓝发角色与一位粉发角色同框" loading="lazy">
+            <span>草帽合影</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/plaza-stage.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/plaza-stage.webp" alt="两名角色坐在六边形座椅上，面向带音符装饰的舞台" loading="lazy">
+            <span>舞台前排</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/woodland-mushrooms.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/woodland-mushrooms.webp" alt="角色站在树旁，身后长着两朵红色蘑菇" loading="lazy">
+            <span>林间的蘑菇</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/shallow-coast.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/shallow-coast.webp" alt="角色在浅海边留影，清澈水中有两只带壳的小动物" loading="lazy">
+            <span>浅海留影</span>
+          </a>
+          <a class="public-photo" href="assets/gallery/clockhouse.webp" target="_blank" rel="noopener">
+            <img src="assets/gallery/clockhouse.webp" alt="角色站在绿叶屋顶的钟楼前，右侧是一台黄色机器" loading="lazy">
+            <span>钟楼前</span>
+          </a>
+        </div>
+      </section>
+      <section class="photo-submission panel" id="submit-photo" aria-labelledby="submit-photo-title">
+        <div>
+          <h2 class="panel-title" id="submit-photo-title">投稿到公开相册</h2>
+          <p class="panel-copy">登录 GitHub，在投稿表单里拖入游戏截图或 PNG 收成卡，再填标题。投稿会公开，审核通过后照片会出现在相册里。</p>
+        </div>
+        <a class="run-button" href="https://github.com/supertpk/xingbu-farm-site/issues/new?template=harvest-photo.yml" target="_blank" rel="noopener">打开投稿表单 <span aria-hidden="true">↗</span></a>
+      </section>
       <noscript><p class="panel">请启用 JavaScript 后制作收成卡。</p></noscript>
-      <div class="share-workspace">
+      <div class="share-workspace" id="card-editor">
         <section class="panel share-editor" aria-labelledby="editor-title">
           <h2 class="panel-title" id="editor-title">制作收成卡</h2>
           <form class="share-form" id="share-form">
@@ -41,12 +108,12 @@
               <span class="share-upload-empty" id="share-upload-empty"><strong>选择照片</strong><span>也可以拖入一张图片</span></span>
               <img class="share-upload-image" id="share-upload-image" alt="已选择的收成照片" hidden>
             </label>
-            <p class="panel-copy" id="share-form-help">支持 JPG、PNG、WebP，最大 20 MB。</p>
+            <p class="panel-copy" id="share-form-help">支持 JPG、PNG、WebP，最大 20 MB。选图后可下载收成卡，再<a href="#submit-photo">投稿到公开相册</a>。</p>
             <label class="field">标题 <input id="share-title" type="text" maxlength="32" placeholder="我的第一颗梦幻果王"></label>
             <label class="field">作物 <input id="share-crop" type="text" maxlength="18" placeholder="例如 小麦"></label>
             <label class="field">收成笔记 <textarea id="share-note" maxlength="80" rows="3" placeholder="记下种法、收获或想分享的话"></textarea></label>
             <div class="share-form-actions">
-              <button class="run-button" id="share-save" type="submit" disabled>保存到当前浏览器</button>
+              <button class="secondary-button" id="share-save" type="submit" disabled>保存到此设备</button>
               <button class="secondary-button" id="share-clear" type="button" disabled>清空编辑</button>
             </div>
             <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
@@ -63,19 +130,13 @@
           </div>
         </section>
       </div>
-      <section class="showcase-section share-showcase" aria-labelledby="sample-title">
-        <a class="showcase-photo" href="assets/gallery/first-sprout.webp" target="_blank" rel="noopener" aria-label="查看网站示例收成照片"><img src="assets/gallery/first-sprout.webp" alt="一株小苗刚刚破土，谷地朋友围在旁边合影" loading="lazy"></a>
-        <div class="showcase-content"><p class="demo-label">公开示例 · 谷地收成相册</p><h2 id="sample-title">第一株破土的新苗</h2><p>谷地朋友和刚出土的新苗合影。</p><div class="showcase-actions"><a href="assets/gallery/first-sprout.webp" download="谷地种植簿-第一株新苗.webp">下载示例原图</a></div></div>
-      </section>
-      <section class="panel share-gallery" aria-labelledby="gallery-title">
-        <div class="share-gallery-heading">
-          <h2 class="panel-title" id="gallery-title">本机相册</h2>
-          <p class="panel-copy" id="share-storage">最多保存 10 张。你选的个人照片只保存在当前浏览器。</p>
-        </div>
-        <p class="share-gallery-empty" id="share-gallery-empty">你的本机相册还是空的。保存一张卡片，它就会出现在这里。</p>
+      <details class="panel share-gallery" id="device-cards">
+        <summary>保存在此设备的收成卡</summary>
+        <p class="panel-copy" id="share-storage">最多保存 10 张，仅当前浏览器可见。</p>
+        <p class="share-gallery-empty" id="share-gallery-empty">使用「保存到此设备」后，收成卡会显示在这里。</p>
         <div class="share-gallery-grid" id="share-gallery-grid" hidden></div>
         <p class="share-status" id="share-gallery-status" role="status" aria-live="polite"></p>
-      </section>
+      </details>
     </main>
     <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
     <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>

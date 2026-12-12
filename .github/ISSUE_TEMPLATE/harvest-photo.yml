@@ -1,0 +1,28 @@
+name: 谷地照片投稿
+description: 投稿《星布谷地》的游戏截图或收成卡，经审核后加入公开相册。
+title: "照片投稿："
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请附上你自己拍摄的游戏截图，或用截图制作的 PNG 收成卡。
+        投稿内容对外公开。请先检查图片和描述里是否含有你不想公开的名字、账号或其他个人信息。
+  - type: input
+    id: display-name
+    attributes:
+      label: 署名
+      description: 网站相册里显示的昵称，留空则不署名。
+  - type: textarea
+    id: photo
+    attributes:
+      label: 照片与说明
+      description: 点击此处后把图片拖进来或粘贴进来。等附件上传完成，再简单写一句图里拍了什么。
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开展示
+      options:
+        - label: 这是我拍摄或有权分享的图片，我同意网站审核后在公开相册展示。
+          required: true
