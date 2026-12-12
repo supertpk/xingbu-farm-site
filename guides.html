@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>种植攻略与谷地玩法 · 谷地种植簿</title>
-  <meta name="description" content="七篇米游社种植讨论，另整理花卉、烹饪、生物、星海旅行、友邻与收藏等十六个玩法方向。">
-  <link rel="icon" href="favicon.ico?v=20261212e" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=20261212e">
-  <link rel="stylesheet" href="pages.css?v=20261212e">
-  <script defer src="data.js?v=20261212e"></script>
-  <script defer src="guides.js?v=20261212e"></script>
+  <meta name="description" content="四篇种植手记、七篇米游社种植讨论，另整理花卉、烹饪、生物、星海旅行、友邻与收藏等十六个玩法方向。">
+  <link rel="icon" href="favicon.ico?v=20261212f" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261212f">
+  <link rel="stylesheet" href="pages.css?v=20261212f">
+  <script defer src="data.js?v=20261212f"></script>
+  <script defer src="guides.js?v=20261212f"></script>
 </head>
 <body>
   <div class="shell">
@@ -19,7 +19,7 @@
     </header>
     <main class="page subpage">
       <section class="hero editorial-hero feature-hero">
-        <div class="hero-content"><p class="eyebrow">玩家经验 · 全玩法指南</p><h1>种植攻略与<br>谷地玩法</h1><p class="hero-copy">整理七篇米游社种植讨论，再补上花卉、烹饪、生物、星海旅行、友邻和收藏等十六个玩法方向。</p><div class="hero-links"><a href="#king-layouts">看果王排法 ↓</a><a href="#community">种植讨论（7）</a><a href="#other-guides">其他玩法（16）</a></div></div>
+        <div class="hero-content"><p class="eyebrow">玩家经验 · 全玩法指南</p><h1>种植攻略与<br>谷地玩法</h1><p class="hero-copy">从一块 65 格的田出发，读四篇种植手记，再查米游社种植讨论和其他玩法。</p><div class="hero-links"><a href="#trial">种植手记（4）</a><a href="#king-layouts">果王排法 ↓</a><a href="#community">种植讨论（7）</a><a href="#other-guides">其他玩法（16）</a></div></div>
         <figure class="guide-hero-diagram">
           <div class="pattern" style="--pattern-cols:2" role="img" aria-label="同品种的四株：左上成熟丰硕，右下成熟奇异，另外两格放苗">
             <span class="pattern-cell" data-kind="large">丰硕</span>
@@ -29,6 +29,63 @@
           </div>
           <figcaption>梦幻果王的 2×2 起步排法</figcaption>
         </figure>
+      </section>
+
+      <section id="trial" aria-labelledby="trial-title">
+        <div class="section-heading"><p class="eyebrow">种植手记 01　/　配方对照</p>
+          <h2 id="trial-title">65 格田，两种施肥方案</h2>
+          <p>8 行 9 列，解锁 65 格。先排辣椒果王，再逐品种配平明日库存。玉米要不要催熟？</p>
+        </div>
+        <div class="trial-grid">
+          <article class="content-card trial-setup">
+            <h3>播种前的整株库存</h3>
+            <table><thead><tr><th>品种</th><th>丰硕</th><th>奇异</th><th>周期</th></tr></thead>
+            <tbody><tr><th>辣椒</th><td>2</td><td>2</td><td>1 天</td></tr>
+            <tr><th>小麦</th><td>0</td><td>3</td><td>1 天</td></tr>
+            <tr><th>玉米</th><td>4</td><td>0</td><td>2 天</td></tr></tbody></table>
+            <p>种子不限，稻草人上限 30 格。两套都先给辣椒留两对熟株，都能排出 6 个候选，其中 2 个互不重叠。</p>
+          </article>
+          <article class="content-card">
+            <p class="tagline">方案 A　/　优先提质</p><h3>留到后天收玉米</h3>
+            <div class="trial-number">40 <small>株苗计入明日估算</small></div>
+            <p>辣椒 23 株、小麦 17 株。17 株玉米仍在生长，明天的玉米库存还是丰硕 4、奇异 0。适合后天才需要玉米的人。</p>
+            <a href="index.html#trial-quality">查看提质播种图 ↗</a>
+          </article>
+          <article class="content-card">
+            <p class="tagline">方案 B　/　优先催熟</p><h3>明天就能试着补奇异</h3>
+            <div class="trial-number">57 <small>株苗计入明日估算</small></div>
+            <p>重新排田后，辣椒 22 株、小麦 26 株，另有 9 株玉米用速生肥。玉米的丰奇差距从 4 降至模型估值 0.43。</p>
+            <a href="index.html#trial-speed">查看催熟播种图 ↗</a>
+          </article>
+        </div>
+        <p class="note-box"><strong>怎样复现？</strong> 打开任一播种图，点「记录当前播种图」。次日采收后填实际库存，附上截图，再看差多少。上面用的是示例库存和模型推算，已扣除两组果王预留的苗。两次都重新排了田，不能把差异全归给肥料。</p>
+      </section>
+
+      <section id="field-notes">
+        <div class="section-heading"><h2>从第一对熟株到下一茬</h2><p>把目标拆到每一格，先弄清今天要留什么，明天才知道该收什么。</p></div>
+        <div class="content-grid notes-grid">
+          <article class="content-card">
+            <p class="tagline">02　/　梦幻果王</p><h3>只凑齐一对，放对角还是同一边？</h3>
+            <p>先确认游戏已解锁果王。假设你有一株丰硕辣椒和一株奇异辣椒，成熟时用铲子整株挖出，挑一块完整的 2×2。把两株放在对角，另两格同一天播辣椒，浇水等苗成熟。</p>
+            <p><strong>只有四格时，两种摆法都只有一个候选。</strong> 如果将来想往上下两侧补苗，可以先把熟株并排放在中间一行。上面和下面各补两株，就多出一个候选，但两组仍共用这对熟株。</p>
+            <p>成功后重新数一遍剩下的熟株，再决定要不要补苗。直接把果实摘下来，背包里就少了能移栽的材料。</p>
+            <a href="#king-layouts">对照三种格子图 ↓</a>
+          </article>
+          <article class="content-card">
+            <p class="tagline">03　/　施肥顺序</p><h3>只有两份速生肥，先给哪两株？</h3>
+            <p>今天同时种小麦和玉米，想明天试玉米果王。小麦本来一天就熟，先把两份速生促根肥给同一组的两株玉米苗。分给两组各一株，另一株依然要等到后天。</p>
+            <p><strong>再看剩余地块的用途。</strong> 要留整株材料，可把精品提质肥给邻株条件合适的苗。想多收普通果实，则用硕果累累肥。每茬只选一种肥，别忘了浇水。</p>
+            <p>若玉米不急用，今天先种玉米，明天补小麦，后天也能一起收。精品肥的具体变异加成尚未公开。</p>
+            <a href="basics.html#cycles">查 17 种作物的成熟时间 ↗</a>
+          </article>
+          <article class="content-card">
+            <p class="tagline">04　/　库存配平</p><h3>丰硕和奇异一样多，为何配不成对？</h3>
+            <p>小麦有 3 丰 0 奇，玉米有 0 丰 3 奇。两类总数都是 3，但同品种能凑出的完整配对为零。先分别看每种作物缺哪一边。</p>
+            <p><strong>小麦缺奇异，玉米缺丰硕。</strong> 把小麦排在玉米片区边缘，给小麦添异种邻株，玉米内侧仍能连成片。点丰硕、奇异图层逐格查，斜角也算。</p>
+            <p>如果第二天小麦多一株奇异，玉米多一株丰硕，就各有一对可用。要留果王时先扣掉占用的熟株，再算剩余库存。</p>
+            <a href="index.html#planner">试试逐作物配平 ↗</a>
+          </article>
+        </div>
       </section>
 
       <section id="king-layouts">

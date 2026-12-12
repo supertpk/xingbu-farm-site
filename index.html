@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星布谷地种植指南 · 谷地种植簿</title>
   <meta name="description" content="从种植规划到鱼虫收集、星海旅行与友邻生活，整理星布谷地攻略与分享内容。">
-  <link rel="icon" href="favicon.ico?v=20261212e" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=20261212e">
-  <link rel="stylesheet" href="pages.css?v=20261212e">
-  <script defer src="data.js?v=20261212e"></script>
-  <script defer src="planner.js?v=20261212e"></script>
-  <script defer src="app.js?v=20261212e"></script>
+  <link rel="icon" href="favicon.ico?v=20261212f" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261212f">
+  <link rel="stylesheet" href="pages.css?v=20261212f">
+  <script defer src="data.js?v=20261212f"></script>
+  <script defer src="planner.js?v=20261212f"></script>
+  <script defer src="fieldbook.js?v=20261212f"></script>
+  <script defer src="app.js?v=20261212f"></script>
 </head>
 <body>
   <div class="shell">
@@ -26,7 +27,7 @@
           <p class="eyebrow">《星布谷地》玩家自制 · 种植规划工具</p>
           <h1>让每一格田<br>都有个好收成</h1>
           <p class="hero-copy">填写田格和作物库存，直接生成播种图。每格种什么、哪里施肥、果王怎么摆，都能在图上查看。</p>
-          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="#planning-method">查看排布依据</a></div>
+          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="guides.html#trial">看 65 格对照实验</a><a href="#planning-method">查看排布依据</a></div>
           <p class="home-course-credit">《生成式人工智能及编程实践 2026年秋学期》</p>
         </div>
         <figure class="home-hero-photo"><img src="assets/gallery/first-sprout.webp" alt="谷地朋友们围着刚刚探出头的新苗合影" fetchpriority="high"><figcaption><span>今天的发现</span><strong>一株新苗，也是一段新故事</strong></figcaption></figure>
@@ -34,11 +35,16 @@
       <section class="home-snapshot" aria-label="种植指南内容">
         <span><strong>17</strong><small>种常见作物</small></span>
         <span><strong>3</strong><small>条种植路线</small></span>
-        <span><strong>23</strong><small>条攻略与资料入口</small></span>
+        <span><strong>27</strong><small>条攻略与资料入口</small></span>
         <span class="snapshot-note">从自己的田，到大家分享的收成</span>
       </section>
       <div id="planner" class="workspace">
         <p class="planner-terms"><span><strong>丰硕</strong> · 同品种邻株有利</span><span><strong>奇异</strong> · 不同品种邻株有利</span><span><strong>梦幻果王</strong> · 2×2 同品种的 1 丰硕、1 奇异、2 株苗</span></p>
+        <div class="preview-strip" id="preview-strip" hidden>
+          <strong id="preview-label"></strong><span>预览期间保留你的原设置。</span>
+          <button class="secondary-button" id="keep-plan" type="button">采用此方案</button>
+          <button class="secondary-button" id="leave-plan" type="button">返回我的田地</button>
+        </div>
         <aside class="controls" aria-label="排布设置">
           <form id="planner-form" class="panel">
             <h2 class="panel-title">我的田地</h2>
@@ -114,6 +120,18 @@
               <div class="fertilizer-rows" id="fertilizer-rows" aria-live="polite"></div>
             </div>
             <p class="cell-details" id="cell-details" aria-live="polite">点选田格查看种植说明。</p>
+            <div class="plan-actions">
+              <button type="button" class="secondary-button" id="png-plan">下载播种图 PNG</button>
+              <button type="button" class="secondary-button" id="copy-plan">复制方案链接</button>
+              <button type="button" class="secondary-button" id="open-plan">导入方案</button>
+              <a href="#logbook">记下这一茬 ↓</a>
+            </div>
+            <p class="plan-help">链接包含田形、库存和种植设置。采收记录和照片仅留在此设备。</p>
+            <form id="link-form" hidden>
+              <label class="field">方案链接<input type="text" id="link-input" maxlength="10000" placeholder="粘贴朋友分享的链接" required></label>
+              <button type="submit" class="secondary-button">预览方案</button>
+            </form>
+            <p role="status" class="plan-feedback" id="plan-feedback"></p>
           </div>
 
           <div class="plan-lists">
@@ -123,6 +141,15 @@
         </section>
       </div>
 
+      <section id="logbook" class="guide-section panel">
+        <header class="book-head">
+          <div><p class="eyebrow">田间实验 · 次日复盘</p><h2>我的种植记录</h2></div>
+          <button type="button" id="record-plan" class="secondary-button">记录当前播种图</button>
+        </header>
+        <p>今天留一份播种图，明天采收后填入每个品种的整株库存，看看还缺哪一种。<a href="guides.html#trial">先看 65 格示范 ↗</a></p>
+        <p id="log-feedback" role="status" class="plan-feedback"></p>
+        <div id="entries"></div>
+      </section>
       <section class="guide-section" id="guide">
         <p class="eyebrow">种植笔记</p>
         <h2>三种肥料怎么撒</h2>
@@ -166,12 +193,12 @@
       </section>
       <nav class="page-directory" aria-label="探索其他页面">
         <a href="basics.html"><strong>种植基础</strong><span>认清邻株、稻草人和三类肥料。</span></a>
-        <a href="guides.html"><strong>种植攻略</strong><span>对照米游社攻略和格子图排果王。</span></a>
+        <a href="guides.html"><strong>种植攻略</strong><span>读四篇种植手记，对照格子图排果王。</span></a>
         <a href="share.html"><strong>收获分享</strong><span>把你的收获截图做成分享卡。</span></a>
       </nav>
-      <section class="showcase-section" aria-labelledby="first-sprout-title">
-        <a class="showcase-photo" href="share.html" aria-label="去收获分享页看看完整示例"><img src="assets/gallery/first-sprout.webp" alt="一株小苗刚刚破土，谷地朋友围在旁边合影" loading="lazy"></a>
-        <div class="showcase-content"><p class="demo-label">网站示例 · 谷地收成相册</p><h2 id="first-sprout-title">第一株破土的新苗</h2><p>将田间日常留作纪念。这张示例照片随站点公开发布；你选的私人照片留在当前浏览器，可以下载分享卡再发给朋友。</p><a href="share.html">查看示例并制作图片卡 ↗</a></div>
+      <section class="showcase-section" aria-labelledby="gallery-title">
+        <a class="showcase-photo" href="share.html" aria-label="查看公开相册"><img src="assets/gallery/flower-path.webp" alt="角色站在花田间的小径上，旁边有一座木桥" loading="lazy"></a>
+        <div class="showcase-content"><p class="demo-label">谷地相册 · 花田小径</p><h2 id="gallery-title">收完这一茬，沿着花田走走</h2><p>从河畔的菜地到雪中的小屋，翻看 13 张谷地留影。也可以选一张自己的截图，写下这次的种植心得，做成收成卡。</p><a href="share.html">逛相册，做收成卡 ↗</a></div>
       </section>
     </main>
     <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>

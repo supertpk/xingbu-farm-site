@@ -24,6 +24,14 @@
   let coverageFeedback = '';
   let lastConfig;
   let running = false;
+  let preview = false;
+  let original;
+  const book = globalThis.FieldBook;
+  function persist(config) {
+    if (preview) return;
+    try { localStorage.setItem(storageKey, JSON.stringify(config)); }
+    catch { $('plan-feedback').textContent = '浏览器无法保存设置，请复制链接留存。'; }
+  }
   let fertilizerGoal = 'quality';
 
   function element(tag, className, content) {
@@ -103,7 +111,7 @@
       inputField('种子', 'seeds', crop.seeds, { ...quantity, placeholder: '不限' }),
       inputField('丰硕', 'large', crop.large ?? 0, quantity),
       inputField('奇异', 'odd', crop.odd ?? 0, quantity),
-      inputField('天数', 'days', crop.days ?? cropInfo(crop.name)?.days, {
+      inputField('天数', 'days', Object.hasOwn(crop, 'days') ? crop.days : cropInfo(crop.name)?.days, {
         type: 'number', min: '1', step: '1', max: '365', placeholder: '未知',
       }),
     );
@@ -165,7 +173,7 @@
     });
     return {
       rows: Number($('rows').value), cols: Number($('cols').value), plots: Number($('plots').value),
-      scarecrow: $('use-scarecrow').checked, coverage: Number($('coverage').value) || 30,
+      scarecrow: $('use-scarecrow').checked, coverage: Math.min(30, Math.max(1, Math.trunc(Number($('coverage').value)) || 30)),
       goal: form.querySelector('[name="goal"]:checked').value,
       kingBalance: form.querySelector('[name="king-balance"]:checked').value, fertilizerGoal, crops,
       target: $('target').value || null,
@@ -564,7 +572,7 @@
   function saveCoverageReference() {
     coverageFeedback = '';
     lastConfig.observedCoverage = observedCoverage?.slice() ?? null;
-    try { localStorage.setItem(storageKey, JSON.stringify(lastConfig)); } catch { /* The page still works without local storage. */ }
+    persist(lastConfig);
     renderBoard();
   }
 
@@ -765,6 +773,7 @@
     let config;
     try { config = settings(); }
     catch (error) { notice.textContent = error.message; return; }
+    $('plan-feedback').textContent = '';
     running = true;
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
@@ -775,7 +784,7 @@
         const next = globalThis.FarmPlanner.plan(config);
         config.fertilizerGoal = fertilizerGoal;
         render(next, config);
-        try { localStorage.setItem(storageKey, JSON.stringify(config)); } catch { /* The page still works without local storage. */ }
+        persist(config);
         notice.textContent = next.used < config.plots ? `库存可种 ${next.used} 格，还有 ${config.plots - next.used} 格空着。` : message;
       } catch (error) {
         notice.textContent = `排布失败。${error.message}`;
@@ -818,10 +827,7 @@
   $('fertilizer-goal').addEventListener('change', (event) => {
     fertilizerGoal = event.target.value;
     if (!result || editingLayout) return;
-    lastConfig.fertilizerGoal = fertilizerGoal;
-    try { localStorage.setItem(storageKey, JSON.stringify(lastConfig)); } catch { /* The page still works without local storage. */ }
-    renderBoard();
-    renderSowingGuide();
+    calculate('已根据新的施肥目标重新排布并更新估算。');
   });
   $('edit-layout').addEventListener('click', toggleLayout);
   $('edit-coverage').addEventListener('click', editCoverage);
@@ -846,5 +852,52 @@
   for (const button of document.querySelectorAll('.view-button')) {
     button.addEventListener('click', () => setView(button.dataset.view));
   }
-  calculate(saved?.crops?.length ? '' : '示例库存仅用于演示，可改成你的实际数量。');
+  function current() {
+    if (!result || running || editingLayout || coverageDraft || !form.checkValidity()) return null;
+    try { if (JSON.stringify(settings()) !== JSON.stringify(lastConfig)) return null; }
+    catch { return null; }
+    const palette = [...document.querySelectorAll('#crop-list .crop-mark')].map(mark => {
+      const style = getComputedStyle(mark);
+      return [style.getPropertyValue('--crop-color'), style.getPropertyValue('--crop-ink')];
+    });
+    return { config: lastConfig, result, palette,
+      position: result.scarecrow ? scarecrowSide(result.scarecrow) : '未放置',
+      fertilizer: result.cells.map((_, i) => fertilizerInfo(fertilizerAt(i)?.tone)?.icon || '') };
+  }
+
+  function showPlan(config, title) {
+    if (running) return false;
+    if (!preview) {
+      original = lastConfig || (saved?.crops?.length ? saved : example);
+      if (lastConfig && !current() && !confirm('预览会放弃尚未生成的修改。继续吗？')) return false;
+    }
+    preview = true;
+    $('preview-label').textContent = title;
+    $('preview-strip').hidden = false;
+    load(config);
+    setView('planting');
+    calculate();
+    $('planner').scrollIntoView({ block: 'start' });
+    return true;
+  }
+  for (const id of ['keep-plan', 'leave-plan']) $(id).addEventListener('click', () => {
+    if (running) return;
+    if (id === 'keep-plan' && !current()) {
+      $('preview-label').textContent = '请完成编辑并生成排布后再采用';
+      return;
+    }
+    preview = false;
+    $('preview-strip').hidden = true;
+    history.replaceState(null, '', '#planner');
+    if (id === 'keep-plan') {
+      $('plan-feedback').textContent = '已采用当前方案。';
+      persist(lastConfig);
+    } else {
+      load(original);
+      setView('planting');
+      calculate();
+    }
+  });
+  book.start(current, showPlan);
+  if (!preview) calculate(saved?.crops?.length ? '' : '示例库存仅用于演示，可改成你的实际数量。');
 })();

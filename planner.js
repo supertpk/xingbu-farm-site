@@ -740,11 +740,11 @@
       if (!crop || crop.id == null || cropIds.has(crop.id)) return [];
       cropIds.add(crop.id);
       return [{ ...crop, seeds: crop.seeds == null || crop.seeds === "" ? plots : clampInt(crop.seeds, 0, plots),
-        large: clampInt(crop.large, 0, plots), odd: clampInt(crop.odd, 0, plots) }];
+        large: clampInt(crop.large, 0, 1000000), odd: clampInt(crop.odd, 0, 1000000) }];
     });
     const variety = crops.length;
     const fertilizerGoal = config.fertilizerGoal || "quality";
-    const balanceForecast = goal === "balance" || (goal === "king" && kingBalance === "inventory") ? {
+    const forecastSettings = {
       kingPriority: goal === "king",
       crops: crops.map((crop) => ({
         id: crop.id,
@@ -755,7 +755,8 @@
         kingOddUsed: 0,
         maturesTomorrow: crop.days === 1 || (crop.days === 2 && fertilizerGoal === "speed"),
       })),
-    } : null;
+    };
+    const balanceForecast = goal === "balance" || (goal === "king" && kingBalance === "inventory") ? forecastSettings : null;
     const availableVariety = crops.filter((crop) => crop.seeds + crop.large + crop.odd > 0).length;
     const target = config.target == null ? -1 : crops.findIndex((crop) => crop.id === config.target);
     const pairs = kingUnlocked ? crops.reduce((sum, crop, index) => sum + (target < 0 || target === index
@@ -825,7 +826,8 @@
     const { board, bestCover, projects, independent } = bestLayout;
     const kingCells = kingCellMask(board, squares, variety, target);
     const { metrics, cellMetrics } = measure(board, neighbors, bestCover.covered, variety, goal, target,
-      true, null, availableVariety, balanceForecast, kingContext);
+      true, null, availableVariety, forecastSettings, goal === "king"
+        ? { rows, cols, squares, target, maxBlocks: Math.floor(active.length / 4) } : null);
     const { metrics: outsideKing } = measure(board, neighbors, bestCover.covered, variety, goal, target,
       true, kingCells, availableVariety, balanceForecast, kingContext);
     metrics.kingCandidates = projects.length;
