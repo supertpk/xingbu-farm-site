@@ -712,6 +712,13 @@
     ];
     const outside = $('outside-king');
     outside.hidden = config.goal !== 'king';
+    const balanceSummary = $('balance-summary');
+    balanceSummary.hidden = config.goal !== 'balance';
+    if (!balanceSummary.hidden) {
+      const { largeScore, oddScore } = next.metrics;
+      const difference = Math.abs(largeScore - oddScore).toFixed(1);
+      balanceSummary.textContent = `配平参考 · 丰硕 ${largeScore.toFixed(1)} / 奇异 ${oddScore.toFixed(1)}，相差 ${difference} 分。模式优先缩小两项评分差距，再提高较低项。相对布局分不代表游戏实际概率。`;
+    }
     if (!outside.hidden) {
       const { seedCount, largeEligible, oddEligible, bothEligible, largeScore, oddScore } = next.outsideKing;
       outside.textContent = `果王区外 ${seedCount} 株苗 · ${largeEligible} 株有同种邻株 · ${oddEligible} 株有异种邻株 · ${bothEligible} 株两类都有`;

@@ -291,6 +291,14 @@
     switch (goal) {
       case "large": score = 4 * largeWeight + 0.35 * oddWeight + 1.5 * focusLarge; break;
       case "odd": score = 4 * oddWeight + 0.35 * largeWeight + 1.5 * focusOdd; break;
+      case "balance": {
+        const difference = Math.abs(largePotential - oddPotential);
+        score = 5 * Math.min(largePotential, oddPotential)
+          + 1.25 * (largePotential + oddPotential) - 2 * difference
+          + 0.25 * bothWeight
+          + 0.35 * Math.min(focusLarge / largeMaximum, focusOdd / oddMaximum);
+        break;
+      }
       case "king": score = 3.6 * Math.min(largePotential, oddPotential) + 0.7 * (largePotential + oddPotential)
         + 0.2 * bothWeight + 0.5 * Math.min(focusLarge / largeMaximum, focusOdd / oddMaximum); break;
       default: score = 2.5 * Math.min(largeWeight, oddWeight) + largeWeight + oddWeight + 0.7 * bothWeight
