@@ -245,7 +245,7 @@
     if (cell?.kind !== 'seed') return null;
     const row = Math.floor(index / result.cols);
     const col = index % result.cols;
-    const isKingSeed = projectAt(row, col).length > 0;
+    const isKingSeed = lastConfig.goal === 'king' && projectAt(row, col).length > 0;
     const days = lastCrops.find((crop) => crop.id === cell.cropId)?.days;
     if (isKingSeed) {
       return days > 1
@@ -715,9 +715,8 @@
     const balanceSummary = $('balance-summary');
     balanceSummary.hidden = config.goal !== 'balance';
     if (!balanceSummary.hidden) {
-      const { largeScore, oddScore } = next.metrics;
-      const difference = Math.abs(largeScore - oddScore).toFixed(1);
-      balanceSummary.textContent = `配平参考 · 丰硕 ${largeScore.toFixed(1)} / 奇异 ${oddScore.toFixed(1)}，相差 ${difference} 分。模式优先缩小两项评分差距，再提高较低项。相对布局分不代表游戏实际概率。`;
+      const forecast = next.metrics.balanceForecast;
+      balanceSummary.textContent = `采收后配平参考 · 当前库存（含移栽株）丰硕 ${forecast.largeInventory} / 奇异 ${forecast.oddInventory} · 明日成熟苗 ${forecast.tomorrowMatureSeeds} 株 · 估算新增 丰硕 +${forecast.tomorrowLargePotential} / 奇异 +${forecast.tomorrowOddPotential} · 采收后估值 丰硕 ${forecast.projectedLarge} / 奇异 ${forecast.projectedOdd}，相差 ${forecast.projectedGap}。按本次播种、图鉴周期和速生肥设置估算，未输入在田生长进度；新增值是相对机会，不是保证株数或实际出率。`;
     }
     if (!outside.hidden) {
       const { seedCount, largeEligible, oddEligible, bothEligible, largeScore, oddScore } = next.outsideKing;

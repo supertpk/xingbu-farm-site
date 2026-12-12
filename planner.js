@@ -235,9 +235,10 @@
   }
 
   function measure(board, neighborCells, covered, cropCount, goal, target, details = false, excluded = null,
-    availableVariety = cropCount) {
+    availableVariety = cropCount, balanceForecast = null) {
     let largeWeight = 0, oddWeight = 0, focusLarge = 0, focusOdd = 0, bothWeight = 0;
     let largePotential = 0, oddPotential = 0;
+    let tomorrowLargePotential = 0, tomorrowOddPotential = 0, tomorrowMatureSeeds = 0;
     const largeMaximum = 1.22 + 0.34 * (cropNeighborCount - 1);
     const oddMaximum = 1.22 + 0.14 * (cropNeighborCount - 1)
       + 0.42 * Math.max(0, Math.min(cropNeighborCount, availableVariety - 1) - 1);
@@ -268,6 +269,11 @@
       const oddScore = different ? 1 + 0.14 * (different - 1) + 0.42 * (distinct - 1) + boost : 0;
       largePotential += largeScore / largeMaximum;
       oddPotential += oddScore / oddMaximum;
+      if (goal === "balance" && crop < cropCount && balanceForecast?.maturesTomorrow[crop]) {
+        tomorrowLargePotential += largeScore / largeMaximum;
+        tomorrowOddPotential += oddScore / oddMaximum;
+        tomorrowMatureSeeds++;
+      }
       largeWeight += largeScore + (same && !different ? 0.22 : 0);
       oddWeight += oddScore + (different && !same ? 0.22 : 0);
       if (same && different) bothWeight += 1 + boost;
@@ -292,11 +298,11 @@
       case "large": score = 4 * largeWeight + 0.35 * oddWeight + 1.5 * focusLarge; break;
       case "odd": score = 4 * oddWeight + 0.35 * largeWeight + 1.5 * focusOdd; break;
       case "balance": {
-        const difference = Math.abs(largePotential - oddPotential);
-        score = 5 * Math.min(largePotential, oddPotential)
-          + 1.25 * (largePotential + oddPotential) - 2 * difference
-          + 0.25 * bothWeight
-          + 0.35 * Math.min(focusLarge / largeMaximum, focusOdd / oddMaximum);
+        const inventoryGap = (balanceForecast?.largeInventory || 0) - (balanceForecast?.oddInventory || 0);
+        const projectedGap = inventoryGap + tomorrowLargePotential - tomorrowOddPotential;
+        const tomorrowYield = tomorrowLargePotential + tomorrowOddPotential;
+        // Minimize the post-harvest inventory gap, with a tiny total-opportunity tie-breaker.
+        score = -Math.abs(projectedGap) + 0.00025 * tomorrowYield;
         break;
       }
       case "king": score = 3.6 * Math.min(largePotential, oddPotential) + 0.7 * (largePotential + oddPotential)
@@ -308,6 +314,21 @@
     const seedCount = metrics.seedCount || 1;
     metrics.largeScore = Math.min(100, Math.round(1000 * largePotential / seedCount) / 10);
     metrics.oddScore = Math.min(100, Math.round(1000 * oddPotential / seedCount) / 10);
+    if (goal === "balance") {
+      const largeInventory = balanceForecast?.largeInventory || 0;
+      const oddInventory = balanceForecast?.oddInventory || 0;
+      metrics.balanceForecast = {
+        largeInventory,
+        oddInventory,
+        tomorrowMatureSeeds,
+        tomorrowLargePotential: Math.round(tomorrowLargePotential * 100) / 100,
+        tomorrowOddPotential: Math.round(tomorrowOddPotential * 100) / 100,
+        projectedLarge: Math.round((largeInventory + tomorrowLargePotential) * 100) / 100,
+        projectedOdd: Math.round((oddInventory + tomorrowOddPotential) * 100) / 100,
+        projectedGap: Math.round(Math.abs(largeInventory + tomorrowLargePotential
+          - oddInventory - tomorrowOddPotential) * 100) / 100,
+      };
+    }
     return { score, metrics, cellMetrics };
   }
 
@@ -662,6 +683,13 @@
         large: clampInt(crop.large, 0, plots), odd: clampInt(crop.odd, 0, plots) }];
     });
     const variety = crops.length;
+    const fertilizerGoal = config.fertilizerGoal || "quality";
+    const balanceForecast = goal === "balance" ? {
+      largeInventory: crops.reduce((sum, crop) => sum + crop.large, 0),
+      oddInventory: crops.reduce((sum, crop) => sum + crop.odd, 0),
+      maturesTomorrow: crops.map((crop) => crop.days === 1
+        || (crop.days === 2 && fertilizerGoal === "speed")),
+    } : null;
     const availableVariety = crops.filter((crop) => crop.seeds + crop.large + crop.odd > 0).length;
     const target = config.target == null ? -1 : crops.findIndex((crop) => crop.id === config.target);
     const pairs = kingUnlocked ? crops.reduce((sum, crop, index) => sum + (target < 0 || target === index
@@ -671,12 +699,14 @@
     const neighbors = neighborhood(active, rows, cols);
     const useScarecrow = Boolean(config.scarecrow);
     const uncovered = Array(active.length).fill(false);
-    const readyOptions = readyBoard({ active, squares, rows, cols, crops, target, enabled: kingUnlocked });
+    // Inventory balancing uses all available plots to shape tomorrow's harvest instead of reserving King recipes.
+    const readyOptions = readyBoard({ active, squares, rows, cols, crops, target,
+      enabled: kingUnlocked && goal !== "balance" });
     const prioritizeOutside = goal === "king" && pairs > 0 && squares.length > 0;
     const workingKingCells = Array(rows * cols);
     const scoreFor = (board, covered) => {
       const excluded = prioritizeOutside ? kingCellMask(board, squares, variety, target, workingKingCells) : null;
-      return measure(board, neighbors, covered, variety, goal, target, false, excluded, availableVariety);
+      return measure(board, neighbors, covered, variety, goal, target, false, excluded, availableVariety, balanceForecast);
     };
     const search = (keep, covered, initialBoard) => optimizeBoard({
       ...keep, free: active.flatMap((opened, index) => opened && keep.fixed[index] < 0 ? [index] : []),
@@ -690,7 +720,7 @@
       for (const option of options) {
         if (option.scarecrow) distinct.add([option.scarecrow.row, option.scarecrow.col].join(","));
         const score = measure(candidate, neighbors, option.covered, variety, goal, target,
-          false, excluded, availableVariety);
+          false, excluded, availableVariety, balanceForecast);
         const count = option.scarecrow?.count || 0;
         const compare = best ? score - best.score || count - best.count || option.proximity - best.proximity : 1;
         if (compare > 0) best = { ...option, score, count };
@@ -726,8 +756,10 @@
     }
     const { board, bestCover, projects, independent } = bestLayout;
     const kingCells = kingCellMask(board, squares, variety, target);
-    const { metrics, cellMetrics } = measure(board, neighbors, bestCover.covered, variety, goal, target, true, null, availableVariety);
-    const { metrics: outsideKing } = measure(board, neighbors, bestCover.covered, variety, goal, target, true, kingCells, availableVariety);
+    const { metrics, cellMetrics } = measure(board, neighbors, bestCover.covered, variety, goal, target,
+      true, null, availableVariety, balanceForecast);
+    const { metrics: outsideKing } = measure(board, neighbors, bestCover.covered, variety, goal, target,
+      true, kingCells, availableVariety, balanceForecast);
     metrics.kingCandidates = projects.length;
     metrics.kingIndependent = independent;
     const counts = Object.fromEntries(crops.map((crop) => [crop.id, { seed: 0, large: 0, odd: 0 }]));
