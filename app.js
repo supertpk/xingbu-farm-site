@@ -718,14 +718,26 @@
     balanceSummary.hidden = !balanceEnabled;
     if (!balanceSummary.hidden) {
       const forecast = next.metrics.balanceForecast;
-      $('balance-summary-text').textContent = `${forecast.kingPriority ? '果王优先后逐作物配平' : '不优先果王，逐作物配平'} · 每行展示一种作物。当前库存包含可移栽整株${forecast.kingPriority ? '，果王候选占用的熟株已从余额中扣除' : ''}。明日成熟苗 ${forecast.tomorrowMatureSeeds} 株 · 逐作物差值合计 ${forecast.inventoryGap}。估值按本次播种、图鉴周期和速生肥设置计算；游戏未公开实际出率，新增机会不代表保证株数。`;
-      $('balance-crop-rows').replaceChildren(...forecast.crops.map((crop) => {
-        const row = element('p', 'balance-crop-row');
-        const kingUse = crop.kingLargeUsed || crop.kingOddUsed
-          ? ` · 果王占用丰 ${crop.kingLargeUsed} / 奇 ${crop.kingOddUsed}` : '';
-        row.textContent = `${crop.name} · 当前丰 ${crop.largeInventory} / 奇 ${crop.oddInventory}${kingUse} · 明日新增估值 +${crop.tomorrowLargePotential} / +${crop.tomorrowOddPotential}（${crop.tomorrowMatureSeeds} 株苗）· 采收后丰 ${crop.projectedLarge} / 奇 ${crop.projectedOdd}，差 ${crop.projectedGap}`;
+      const reserved = forecast.kingLargeUsed;
+      const reserveText = reserved ? `已预留 ${reserved} 组果王材料 · ` : '';
+      $('balance-summary-text').textContent = `${forecast.kingPriority ? '果王后双重配平' : '双重配平'} · ${reserveText}明日成熟苗 ${forecast.tomorrowMatureSeeds} 株`;
+      $('balance-crop-rows').replaceChildren(...forecast.crops.map(crop => {
+        const row = element('div', 'balance-crop-row');
+        const stock = next.counts[crop.id];
+        const total = stock.seed + stock.large + stock.odd;
+        const head = element('div', 'balance-head');
+        const daily = crop.dailySeeds === null ? '待填天数' : `日均 ${crop.dailySeeds} 株苗`;
+        head.append(element('strong', '', `${crop.name} · ${total} 格`), element('strong', '', daily));
+        const reserve = crop.kingLargeUsed ? ` · 预留 ${crop.kingLargeUsed} 组` : '';
+        row.append(head,
+          element('p', '', `当前丰 ${crop.largeInventory} / 奇 ${crop.oddInventory}${reserve} · 可收 ${crop.cycleSeeds} 苗`),
+          element('p', '', `明日 ${crop.tomorrowMatureSeeds} 株苗，库存估值丰 ${crop.projectedLarge} / 奇 ${crop.projectedOdd}`),
+          element('p', 'cycle-result', `整茬收完 · 丰 ${crop.cycleLarge} / 奇 ${crop.cycleOdd}，差 ${crop.cycleGap}`));
         return row;
       }));
+      const unknown = forecast.crops.some(c => c.dailySeeds === null)
+        ? ' 未填天数的作物暂按一天分田，不计入明日和日均估算。' : '';
+      $('balance-note').textContent = '日均按可收苗数和施肥后的成熟天数折算。库存按本次播种及邻株机会估算，游戏实际出率未公开。' + unknown;
     }
     if (!outside.hidden) {
       const { seedCount, largeEligible, oddEligible, bothEligible, largeScore, oddScore } = next.outsideKing;

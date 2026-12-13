@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星布谷地种植指南 · 谷地种植簿</title>
   <meta name="description" content="从种植规划到鱼虫收集、星海旅行与友邻生活，整理星布谷地攻略与分享内容。">
-  <link rel="icon" href="favicon.ico?v=20261212f" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=20261212f">
-  <link rel="stylesheet" href="pages.css?v=20261212f">
-  <script defer src="data.js?v=20261212f"></script>
-  <script defer src="planner.js?v=20261212f"></script>
-  <script defer src="fieldbook.js?v=20261212f"></script>
-  <script defer src="app.js?v=20261212f"></script>
+  <link rel="icon" href="favicon.ico?v=20261213a" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261213a">
+  <link rel="stylesheet" href="pages.css?v=20261213a">
+  <script defer src="data.js?v=20261213a"></script>
+  <script defer src="planner.js?v=20261213a"></script>
+  <script defer src="fieldbook.js?v=20261213a"></script>
+  <script defer src="app.js?v=20261213a"></script>
 </head>
 <body>
   <div class="shell">
@@ -38,6 +38,7 @@
         <span><strong>27</strong><small>条攻略与资料入口</small></span>
         <span class="snapshot-note">从自己的田，到大家分享的收成</span>
       </section>
+      <div id="trial-75"></div>
       <div id="planner" class="workspace">
         <p class="planner-terms"><span><strong>丰硕</strong> · 同品种邻株有利</span><span><strong>奇异</strong> · 不同品种邻株有利</span><span><strong>梦幻果王</strong> · 2×2 同品种的 1 丰硕、1 奇异、2 株苗</span></p>
         <div class="preview-strip" id="preview-strip" hidden>
@@ -58,7 +59,7 @@
               <legend>优先目标</legend>
               <label class="goal-option"><input type="radio" name="goal" value="king" checked><span>梦幻果王</span></label>
               <label class="goal-option"><input type="radio" name="goal" value="balanced"><span>丰硕和奇异兼顾<small>综合提高两项，不强求分数接近</small></span></label>
-              <label class="goal-option"><input type="radio" name="goal" value="balance"><span>不优先果王，逐作物配平<small>每种作物分别比较采收后的丰硕、奇异库存</small></span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="balance"><span>不优先果王，双重配平<small>品种内配平丰奇库存，品种间按天数分田</small></span></label>
               <label class="goal-option"><input type="radio" name="goal" value="large"><span>丰硕</span></label>
               <label class="goal-option"><input type="radio" name="goal" value="odd"><span>奇异</span></label>
             </fieldset>
@@ -66,7 +67,7 @@
               <legend>果王优先后兼顾</legend>
               <label class="goal-option"><input type="radio" name="king-balance" value="counts"><span>各品种数量接近<small>全田合计，包含播种和移栽株</small></span></label>
               <label class="goal-option"><input type="radio" name="king-balance" value="variants" checked><span>丰硕和奇异机会接近<small>比较果王区外幼苗的估算评分</small></span></label>
-              <label class="goal-option"><input type="radio" name="king-balance" value="inventory"><span>果王后逐作物配平<small>先留果王材料，再分别平衡各作物库存</small></span></label>
+              <label class="goal-option"><input type="radio" name="king-balance" value="inventory"><span>果王后双重配平<small>先留果王材料，再平衡各品种的丰奇库存与日均产出</small></span></label>
             </fieldset>
             <details class="settings-details">
               <summary>果王解锁、重点作物和田形</summary>
@@ -103,6 +104,7 @@
             <section class="balance-summary" id="balance-summary" aria-label="丰硕与奇异库存估算" hidden>
               <p class="balance-summary-text" id="balance-summary-text" aria-live="polite"></p>
               <div class="balance-crop-rows" id="balance-crop-rows"></div>
+              <p class="balance-note" id="balance-note"></p>
             </section>
             <p class="outside-king" id="outside-king" hidden></p>
             <div class="board-frame" id="board-frame"><div id="board" class="board" aria-label="田地坐标图"></div></div>
@@ -164,8 +166,8 @@
             <p>每株数周围八格，含四个斜角。热图显示实际邻株数。规划器比较田外第一圈和田内空位，沿相连田格估算稻草人覆盖，最多 30 格。可在稻草人图层标出游戏里的实际范围。</p>
           </article>
           <article class="content-card">
-            <h3>明天的库存逐品种配平</h3>
-            <p>给每种作物分别算现有库存与新增机会。成熟天数默认用图鉴值，可手动修改。按本次播种计，一天苗和用速生肥后一天成熟的两天苗纳入明日估算。布局分满分 100，游戏实际出率尚无公开公式。</p>
+            <h3>丰奇库存和日均产出怎么配平</h3>
+            <p>把整株挖出再补种，按施肥后的成熟天数分田。一天苗和两天苗约按 1∶2 播种，催熟到同一天则约按 1∶1。再调整邻株和稻草人，让每个品种收完这一茬的丰硕、奇异库存接近，同时兼顾品种间的日均变异机会。<a href="#trial-75">试排 75 格田 ↗</a></p>
           </article>
           <article class="content-card">
             <h3>果王用同品种的四株</h3>

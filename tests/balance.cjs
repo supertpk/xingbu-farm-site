@@ -1,0 +1,36 @@
+const assert = require('node:assert/strict');
+require('../planner.js');
+const crops = [{id:'A',days:1,large:3,odd:5},{id:'B',days:2},{id:'C',days:2}];
+const run = (options={}) => FarmPlanner.plan({rows:9,cols:9,plots:75,scarecrow:true,goal:'king',kingBalance:'inventory',crops,...options});
+const forecast = r => r.metrics.balanceForecast.crops;
+const daily = r => forecast(r).map(c=>c.dailySeeds);
+const r = run();
+assert.deepEqual(daily(r),[12,12.5,12.5]);
+assert.equal(r.metrics.kingIndependent,3);
+assert.equal(r.metrics.kingCandidates,12);
+assert.equal(r.used,75);
+assert.equal(r.scarecrow.count,30);
+assert.ok(forecast(r).every(c=>c.cycleGap<0.2));
+assert.deepEqual(forecast(r).map(c=>c.tomorrowMatureSeeds),[12,0,0]);
+assert.deepEqual(daily(run({goal:'balance'})),[15,15,15]);
+assert.deepEqual(daily(run({goal:'balance',fertilizerGoal:'speed'})),[25,25,25]);
+assert.deepEqual(daily(run({fertilizerGoal:'speed'})),[21,21,20]);
+const limited = run({goal:'balance',crops:[{...crops[0],seeds:1},...crops.slice(1)]});
+assert.deepEqual(daily(limited),[1,18.5,18.5]);
+const active = [true,false,true,true,true,true,false,true,true];
+const small = run({rows:3,cols:3,active,goal:'balance',crops:[{id:'A',days:null},{id:'B',days:3}],scarecrow:false});
+assert.equal(small.used,7);
+assert.equal(small.cells[1],null);
+assert.equal(daily(small)[0],null);
+assert.equal(small.metrics.balanceForecast.tomorrowMatureSeeds,0);
+const empty = run({crops:[{id:'A',days:1,seeds:0}],goal:'balance'});
+assert.equal(empty.used,0);
+const long = run({crops:[{id:'A',days:2,large:3,odd:5},crops[1],crops[2]]});
+for (const c of forecast(long)) {
+ const reserved = new Set(long.projects.filter(p=>p.independent).flatMap(p=>p.seedCells));
+ const indices = long.cells.flatMap((x,i)=>x?.cropId===c.id && x.kind==='seed' && !reserved.has(i) ? [i] : []);
+ assert.equal(c.cycleSeeds,indices.length);
+ assert.equal(c.tomorrowMatureSeeds,indices.filter(i=>long.kingCells[i]).length);
+ assert.equal(c.dailySeeds,indices.reduce((a,i)=>a+(long.kingCells[i]?1:0.5),0));
+}
+console.log('75 plots, day rates, stock caps, custom field, missing cycle, mixed speed and empty inventory passed');

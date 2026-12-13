@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const logKey = 'xingbu-fieldbook-v1';
   const refresh = '先确认田形、完成覆盖标记，再生成最新排布。';
-  const goals = { king: '梦幻果王', balanced: '丰硕奇异兼顾', balance: '逐作物配平', large: '丰硕', odd: '奇异' };
+  const goals = { king: '梦幻果王', balanced: '丰硕奇异兼顾', balance: '双重配平', large: '丰硕', odd: '奇异' };
   const fertilizers = { quality: '优先提质', speed: '优先催熟', yield: '优先增产' };
   const make = (tag, text = '', cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
   const action = (label, fn) => Object.assign(make('button', label, 'secondary-button'), { type: 'button', onclick: fn });
@@ -247,6 +247,11 @@
     const input = $('link-input');
     const showHash = hash => {
       try {
+        if (hash === '#trial-75') {
+          return preview({ ...trial('quality'), rows: 9, plots: 75, crops: [
+            { name: '小麦', large: 3, odd: 5 }, { name: '番茄' }, { name: '胡萝卜' }
+          ] }, '75 格示例 · 果王后双重配平');
+        }
         if (hash === '#trial-quality' || hash === '#trial-speed') {
           const mode = hash.slice(7);
           return preview(trial(mode), '65 格实验 · ' + fertilizers[mode]);
