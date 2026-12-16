@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>种植基础 · 谷地种植簿</title>
-  <meta name="description" content="从准备种子和每天浇水，到以九宫格邻株判断丰硕、奇异和布置梦幻果王。">
-  <link rel="icon" href="favicon.ico?v=20261213a" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=20261213a">
-  <link rel="stylesheet" href="pages.css?v=20261213a">
-  <script defer src="data.js?v=20261213a"></script>
-  <script defer src="basics.js?v=20261213a"></script>
+  <title>种植基础｜谷地种植簿</title>
+  <meta name="description" content="了解丰硕、奇异、梦幻果王的邻株规则，查看作物成熟周期与肥料用途。">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="谷地种植簿">
+  <meta property="og:title" content="种植基础｜谷地种植簿">
+  <meta property="og:description" content="了解丰硕、奇异、梦幻果王的邻株规则，查看作物成熟周期与肥料用途。">
+  <meta property="og:image" content="https://supertpk.github.io/xingbu-farm-site/assets/gallery/sprout-portrait.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico?v=20261216a" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261216a">
+  <link rel="stylesheet" href="pages.css?v=20261216a">
+  <script defer src="data.js?v=20261216a"></script>
+  <script defer src="basics.js?v=20261216a"></script>
 </head>
 <body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
   <div class="shell">
     <header class="site-header">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
       <nav class="top-nav" aria-label="页面导航"><a href="index.html">田地规划</a><a href="basics.html" aria-current="page">种植基础</a><a href="guides.html">种植攻略</a><a href="share.html">收获分享</a></nav>
     </header>
-    <main class="page subpage">
+    <main class="page subpage" id="top">
       <section class="hero editorial-hero feature-hero">
         <div class="hero-content"><p class="eyebrow">从播种到收获</p><h1>种植基础</h1><p class="hero-copy">先学怎么数邻株，再决定这块田用来收果、刷变异，还是准备果王。</p><div class="hero-links"><a href="#neighbors">看九宫格示例 ↓</a><a href="#cycles">查成熟天数</a></div></div>
         <figure class="home-hero-photo"><img src="assets/gallery/sprout-portrait.webp" alt="金发角色站在圆形苗圃旁，看着刚冒头的青色嫩芽" fetchpriority="high"><figcaption><span>谷地日常 · 第一天</span><strong>先照料好一株普通苗</strong></figcaption></figure>
@@ -79,12 +87,16 @@
       <section class="content-card" id="cycles">
         <div class="section-heading"><h2>常见作物成熟周期</h2><p>按客户端图鉴整理。游戏版本变化时，可在规划器中手动修改天数。</p></div>
         <div class="table-frame">
-          <table><thead><tr><th scope="col">首茬成熟</th><th scope="col">可收轮数</th><th scope="col">作物</th></tr></thead><tbody id="crop-cycles"></tbody></table>
+          <table><thead><tr><th scope="col">首茬成熟</th><th scope="col">可收轮数</th><th scope="col">作物</th></tr></thead><tbody id="crop-cycles">
+            <tr><td>1 天</td><td>1 轮</td><td>小麦、水稻、辣椒、大蒜、火龙果</td></tr>
+            <tr><td>2 天</td><td>3 轮</td><td>番茄、百香果、甜瓜、土豆、菠萝、卷心菜、玉米、草莓、黄瓜、胡萝卜、茄子、蓝莓</td></tr>
+          </tbody></table>
         </div>
+        <p class="data-freshness">资料整理日期：2026-12-16。当前资料未标注游戏客户端版本号；若游戏更新，请以游戏内图鉴显示为准。规划器也允许按自己的实测修改成熟天数。</p>
         <p><a class="source-link" href="guides.html">看带田地图的种植攻略 →</a></p>
       </section>
     </main>
-    <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
+    <footer class="site-footer"><span>谷地种植簿 · 非官方种植工具</span><span class="site-update">内容维护：2026-12-16</span></footer>
     <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
   </div>
 </body>

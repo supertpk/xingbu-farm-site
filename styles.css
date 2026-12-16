@@ -510,3 +510,23 @@ footer { width: min(100% - 64px, 1320px); margin: 1.6rem auto 0; padding: 1rem 0
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+
+/* Keyboard users can jump past repeated site navigation. */
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  transform: translateY(calc(-100% - 1rem));
+  padding: .62rem .9rem;
+  border: 1px solid #d9d19b;
+  border-radius: 8px;
+  background: var(--green-dark);
+  color: var(--paper);
+  font-size: .86rem;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 4px 16px #14271b40;
+}
+.skip-link:focus { transform: translateY(0); }

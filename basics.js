@@ -9,6 +9,7 @@
   }
 
   const body = document.getElementById('crop-cycles');
+  body.replaceChildren();
   for (const { days, harvests, names } of groups.values()) {
     const row = body.insertRow();
     for (const value of [`${days} 天`, `${harvests} 轮`, names.join('、')]) {

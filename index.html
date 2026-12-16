@@ -3,17 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>星布谷地种植指南 · 谷地种植簿</title>
-  <meta name="description" content="从种植规划到鱼虫收集、星海旅行与友邻生活，整理星布谷地攻略与分享内容。">
-  <link rel="icon" href="favicon.ico?v=20261213a" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=20261213a">
-  <link rel="stylesheet" href="pages.css?v=20261213a">
-  <script defer src="data.js?v=20261213a"></script>
-  <script defer src="planner.js?v=20261213a"></script>
-  <script defer src="fieldbook.js?v=20261213a"></script>
-  <script defer src="app.js?v=20261213a"></script>
+  <title>谷地种植簿｜星布谷地种植规划与攻略</title>
+  <meta name="description" content="规划田地、管理作物库存，查看丰硕、奇异与梦幻果王排布，并记录每一茬收成。">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="谷地种植簿">
+  <meta property="og:title" content="谷地种植簿｜星布谷地种植规划与攻略">
+  <meta property="og:description" content="规划田地、管理作物库存，查看丰硕、奇异与梦幻果王排布，并记录每一茬收成。">
+  <meta property="og:image" content="https://supertpk.github.io/xingbu-farm-site/assets/gallery/first-sprout.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico?v=20261216a" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261216a">
+  <link rel="stylesheet" href="pages.css?v=20261216a">
+  <script defer src="data.js?v=20261216a"></script>
+  <script defer src="planner.js?v=20261216a"></script>
+  <script defer src="fieldbook.js?v=20261216a"></script>
+  <script defer src="app.js?v=20261216a"></script>
 </head>
 <body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
   <div class="shell">
     <header class="site-header">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
@@ -26,7 +34,7 @@
         <div class="hero-content">
           <p class="eyebrow">《星布谷地》玩家自制 · 种植规划工具</p>
           <h1>让每一格田<br>都有个好收成</h1>
-          <p class="hero-copy">填写田格和作物库存，直接生成播种图。每格种什么、哪里施肥、果王怎么摆，都能在图上查看。</p>
+          <p class="hero-copy">先填田形和作物库存，再选择丰硕、奇异或梦幻果王目标。规划器会生成播种图、施肥建议和材料估算。</p>
           <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="guides.html#trial">看 65 格对照实验</a><a href="#planning-method">查看排布依据</a></div>
           <p class="home-course-credit">《生成式人工智能及编程实践 2026年秋学期》</p>
         </div>
@@ -34,9 +42,31 @@
       </section>
       <section class="home-snapshot" aria-label="种植指南内容">
         <span><strong>17</strong><small>种常见作物</small></span>
-        <span><strong>3</strong><small>条种植路线</small></span>
+        <span><strong>3</strong><small>种肥料</small></span>
         <span><strong>27</strong><small>条攻略与资料入口</small></span>
         <span class="snapshot-note">从自己的田，到大家分享的收成</span>
+      </section>
+      <section class="quick-start" aria-labelledby="quick-start-title">
+        <div class="section-heading">
+          <p class="quick-start-kicker">第一次使用</p>
+          <h2 id="quick-start-title">先用三步排出第一块田</h2>
+          <p>不确定怎么填？先载入示例看一次完整结果，再把示例库存换成自己的实际数量。</p>
+        </div>
+        <div class="quick-start-grid">
+          <article class="quick-start-card">
+            <span class="quick-start-number" aria-hidden="true">01</span>
+            <div><h3>设置田形</h3><p>输入行、列和可种格数；田块不规则时，打开「手动标出可种格」。</p></div>
+          </article>
+          <article class="quick-start-card">
+            <span class="quick-start-number" aria-hidden="true">02</span>
+            <div><h3>填写作物库存</h3><p>种子留空表示不限；丰硕、奇异填写可以整株移栽的成熟植株数量。</p></div>
+          </article>
+          <article class="quick-start-card">
+            <span class="quick-start-number" aria-hidden="true">03</span>
+            <div><h3>选目标并生成</h3><p>选择果王、丰硕或奇异目标，再切换图层查看播种、覆盖和施肥安排。</p></div>
+          </article>
+        </div>
+        <p class="quick-start-tip"><strong>第一次试用：</strong>进入规划器后点「载入示例」，再点「生成排布」。示例只用于熟悉界面，不代表你的实际库存。<a href="#planner">现在开始 ↗</a></p>
       </section>
       <div id="trial-75"></div>
       <div id="planner" class="workspace">
@@ -101,6 +131,7 @@
               </div>
             </div>
             <div class="stats" id="stats" aria-live="polite"></div>
+            <p class="estimate-note" role="note"><strong>估算说明：</strong>邻株布局分、稻草人覆盖和库存预测用于比较不同方案；游戏实际变异出率尚未公开，不代表真实概率或保证结果。<a href="#planning-method">查看规则与资料来源</a></p>
             <section class="balance-summary" id="balance-summary" aria-label="丰硕与奇异库存估算" hidden>
               <p class="balance-summary-text" id="balance-summary-text" aria-live="polite"></p>
               <div class="balance-crop-rows" id="balance-crop-rows"></div>
@@ -191,6 +222,7 @@
             <li><a href="https://github.com/Eleiyas/HYG-Data/blob/HEAD/Assets/MoleRes/Rel/SRes/MiHoYoBinData/Data/TextMap/zh-CN/KM_UIStaticTextMap.json" target="_blank" rel="noopener noreferrer">客户端界面文字 · 稻草人值守上限 30 格</a></li>
             <li><a href="https://github.com/architect9331/MaaPetit/blob/main/client/src/utils/cropPlanting.ts#L115" target="_blank" rel="noopener noreferrer">MaaPetit · 肥料效果资料整理</a></li>
           </ul>
+          <p class="source-note">资料说明更新：2026-12-16。当前资料未标注游戏客户端版本号；社区攻略保留原帖日期，连接测试经验与公测信息可能存在差异。实际规则请以当前游戏内说明为准。</p>
         </section>
       </section>
       <nav class="page-directory" aria-label="探索其他页面">
@@ -203,7 +235,7 @@
         <div class="showcase-content"><p class="demo-label">谷地相册 · 花田小径</p><h2 id="gallery-title">收完这一茬，沿着花田走走</h2><p>从河畔的菜地到雪中的小屋，翻看 13 张谷地留影。也可以选一张自己的截图，写下这次的种植心得，做成收成卡。</p><a href="share.html">逛相册，做收成卡 ↗</a></div>
       </section>
     </main>
-    <footer class="site-footer">谷地种植簿 · 非官方种植工具</footer>
+    <footer class="site-footer"><span>谷地种植簿 · 非官方种植工具</span><span class="site-update">内容维护：2026-12-16</span></footer>
     <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
   </div>
 </body>
