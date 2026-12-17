@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>田地规划｜谷地种植簿</title>
+  <meta name="description" content="规划田地、管理作物库存，查看丰硕、奇异与梦幻果王排布，并记录每一茬收成。">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="谷地种植簿">
+  <meta property="og:title" content="田地规划｜谷地种植簿">
+  <meta property="og:description" content="规划田地、管理作物库存，查看丰硕、奇异与梦幻果王排布，并记录每一茬收成。">
+  <meta property="og:image" content="https://supertpk.github.io/xingbu-farm-site/assets/gallery/first-sprout.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico?v=20261217c" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261217c">
+  <link rel="stylesheet" href="pages.css?v=20261217c">
+  <script defer src="data.js?v=20261217c"></script>
+  <script defer src="planner.js?v=20261217c"></script>
+  <script defer src="fieldbook.js?v=20261217c"></script>
+  <script defer src="app.js?v=20261217c"></script>
+<link rel="stylesheet" href="valley.css?v=2"><script defer src="valley.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 40 40" fill="currentColor"><path d="M20 32Q22 12 5 12Q4 26 18 25L18 32ZM20 22Q19 6 35 6Q35 22 20 22M7 34Q20 26 33 34Z"/></svg></span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
+      <nav class="top-nav" aria-label="页面导航"><a href="index.html">谷地首页</a><a href="basics.html">种植入门</a><a href="crops.html">作物图鉴</a><a href="planner.html" aria-current="page">田地规划</a><a href="guides.html">种植攻略</a><a href="share.html">谷地相册</a></nav><button id="lookup">搜索</button>
+    </header>
+    <main class="page" id="top">
+      <div class="field-title"><p>FIELD PLANNER　 /　 谷地种植簿</p><h1>田地规划</h1><a href="#planner">直接排布 ↓</a>　<a href="crops.html">从图鉴选种 →</a>　<a href="index.html#lab">对比两套方案 →</a></div>
+      <section class="quick-start" aria-labelledby="quick-start-title">
+        <div class="section-heading">
+          <p class="quick-start-kicker">第一次使用</p>
+          <h2 id="quick-start-title">先用三步排出第一块田</h2>
+          <p>首次打开已排好一块 65 格示例田。点一下播种图里的田格，就能看到推荐理由。</p>
+        </div>
+        <div class="quick-start-grid">
+          <article class="quick-start-card">
+            <span class="quick-start-number" aria-hidden="true">01</span>
+            <div><h3>设置田形</h3><p>输入行、列和可种格数；田块不规则时，打开「手动标出可种格」。</p></div>
+          </article>
+          <article class="quick-start-card">
+            <span class="quick-start-number" aria-hidden="true">02</span>
+            <div><h3>填写作物库存</h3><p>种子留空表示不限；丰硕、奇异填写可以整株移栽的成熟植株数量。</p></div>
+          </article>
+          <article class="quick-start-card">
+            <span class="quick-start-number" aria-hidden="true">03</span>
+            <div><h3>选目标并生成</h3><p>选择果王、丰硕或奇异目标，再切换图层查看播种、覆盖和施肥安排。</p></div>
+          </article>
+        </div>
+        <p class="quick-start-tip"><strong>玉米要不要催熟？</strong>同一块 65 格田，两种排法预计明天分别有 28 株和 57 株苗成熟。差别从哪来？<a href="guides.html#trial">看两套方案怎么算 ↗</a></p>
+      </section>
+      <div id="trial-75"></div>
+      <div id="planner" class="workspace">
+        <p class="planner-terms"><span><strong>丰硕</strong> · 同品种邻株有利</span><span><strong>奇异</strong> · 不同品种邻株有利</span><span><strong>梦幻果王</strong> · 2×2 同品种的 1 丰硕、1 奇异、2 株苗</span></p>
+        <div class="preview-strip" id="preview-strip" hidden>
+          <strong id="preview-label"></strong><span>预览期间保留你的原设置。</span>
+          <button class="secondary-button" id="keep-plan" type="button">采用此方案</button>
+          <button class="secondary-button" id="leave-plan" type="button">返回我的田地</button>
+        </div>
+        <aside class="controls" aria-label="排布设置">
+          <form id="planner-form" class="panel">
+            <h2 class="panel-title">我的田地</h2>
+            <div class="fields input-row">
+              <label class="field">可种格数<input id="plots" name="plots" type="number" min="1" max="72" value="65" required></label>
+              <label class="field">行<input id="rows" name="rows" type="number" min="1" max="9" value="8" required></label>
+              <label class="field">列<input id="cols" name="cols" type="number" min="1" max="10" value="9" required></label>
+            </div>
+            <div class="check-row"><label><input id="use-scarecrow" type="checkbox" checked> 布置 1 个稻草人</label><label class="coverage-input"><input id="coverage" type="number" min="1" max="30" value="30" required aria-label="稻草人最多覆盖格数"> 格</label></div>
+            <fieldset class="goal-options">
+              <legend>优先目标</legend>
+              <label class="goal-option"><input type="radio" name="goal" value="king" checked><span>梦幻果王</span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="balanced"><span>丰硕和奇异兼顾<small>综合提高两项，不强求分数接近</small></span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="balance"><span>不优先果王，双重配平<small>品种内配平丰奇库存，品种间按天数分田</small></span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="large"><span>丰硕</span></label>
+              <label class="goal-option"><input type="radio" name="goal" value="odd"><span>奇异</span></label>
+            </fieldset>
+            <fieldset class="king-balance-options" id="king-balance-options">
+              <legend>果王优先后兼顾</legend>
+              <label class="goal-option"><input type="radio" name="king-balance" value="counts"><span>各品种数量接近<small>全田合计，包含播种和移栽株</small></span></label>
+              <label class="goal-option"><input type="radio" name="king-balance" value="variants" checked><span>丰硕和奇异机会接近<small>比较果王区外幼苗的估算评分</small></span></label>
+              <label class="goal-option"><input type="radio" name="king-balance" value="inventory"><span>果王后双重配平<small>先留果王材料，再平衡各品种的丰奇库存与日均产出</small></span></label>
+            </fieldset>
+            <details class="settings-details">
+              <summary>果王解锁、重点作物和田形</summary>
+              <div class="fields">
+                <label class="field">重点作物<select id="target"><option value="">所有作物</option></select></label>
+                <label class="check-row"><input id="king-unlocked" type="checkbox" checked> 游戏里已解锁梦幻果王</label>
+                <button id="edit-layout" type="button" class="text-button" aria-pressed="false">手动标出可种格</button>
+                <button id="auto-layout" type="button" class="text-button" hidden>改回自动排田</button>
+              </div>
+            </details>
+            <h2 class="panel-title">作物与库存</h2>
+            <p class="panel-copy">种子数量留空表示不限。丰硕和奇异填写可整株移栽的成熟植株。</p>
+            <div id="crop-list"></div>
+            <datalist id="crop-catalog"></datalist>
+            <div class="add-crop-row"><button id="add-crop" type="button" class="text-button">＋ 添加作物</button><button id="load-example" type="button" class="text-button">载入示例</button></div>
+            <button class="run-button" type="submit">生成排布 <span aria-hidden="true">↗</span></button>
+            <p class="form-notice" id="form-notice" aria-live="polite"></p>
+          </form>
+        </aside>
+
+        <section class="result-column" id="result" aria-label="排布结果" aria-busy="true">
+          <div class="panel result-panel">
+            <div class="result-head">
+              <div><p id="result-caption" class="eyebrow">8 × 9 田地</p><h2 class="panel-title">播种图</h2></div>
+              <div class="view-options" role="group" aria-label="图层">
+                <button type="button" class="view-button" data-view="planting" aria-pressed="true">播种</button>
+                <button type="button" class="view-button" data-view="large" aria-pressed="false">丰硕</button>
+                <button type="button" class="view-button" data-view="odd" aria-pressed="false">奇异</button>
+                <button type="button" class="view-button" data-view="coverage" aria-pressed="false">稻草人</button>
+                <button type="button" class="view-button" data-view="fertilizer" aria-pressed="false">施肥</button>
+              </div>
+            </div>
+            <div class="stats" id="stats" aria-live="polite"></div>
+            <p class="estimate-note" role="note"><strong>估算说明：</strong>邻株布局分、稻草人覆盖和库存预测用于比较不同方案；游戏实际变异出率尚未公开，不代表真实概率或保证结果。<a href="#planning-method">查看规则与资料来源</a></p>
+            <section class="balance-summary" id="balance-summary" aria-label="丰硕与奇异库存估算" hidden>
+              <p class="balance-summary-text" id="balance-summary-text" aria-live="polite"></p>
+              <div class="balance-crop-rows" id="balance-crop-rows"></div>
+              <p class="balance-note" id="balance-note"></p>
+            </section>
+            <p class="outside-king" id="outside-king" hidden></p>
+            <div class="board-frame" id="board-frame"><div id="board" class="board" aria-label="田地坐标图"></div></div>
+            <div class="legend" id="legend" aria-label="播种图图例"></div>
+            <div class="coverage-tools" id="coverage-tools" hidden>
+              <p id="coverage-status" class="panel-copy" aria-live="polite"></p>
+              <div class="coverage-actions">
+                <button id="edit-coverage" type="button" class="text-button">按黄虚线标记</button>
+                <button id="cancel-coverage" type="button" class="text-button" hidden>取消标记</button>
+                <button id="clear-coverage-reference" type="button" class="text-button" hidden>清除实测参照</button>
+              </div>
+            </div>
+            <div class="fertilizer-plan" id="fertilizer-plan" hidden>
+              <label class="field">果王区外施肥目标<select id="fertilizer-goal"><option value="quality">优先刷丰硕和奇异</option><option value="speed">优先缩短成熟时间</option><option value="yield">优先增加果实数量</option></select></label>
+              <div class="fertilizer-rows" id="fertilizer-rows" aria-live="polite"></div>
+            </div>
+            <p class="cell-details" id="cell-details" aria-live="polite">点选田格查看种植说明。</p>
+            <div class="plan-actions">
+              <button type="button" class="secondary-button" id="png-plan">下载播种图 PNG</button>
+              <button type="button" class="secondary-button" id="copy-plan">复制方案链接</button>
+              <button type="button" class="secondary-button" id="open-plan">导入方案</button>
+              <a href="#logbook">记下这一茬 ↓</a>
+            </div>
+            <p class="plan-help">链接包含田形、库存和种植设置。采收记录和照片仅留在此设备。</p>
+            <form id="link-form" hidden>
+              <label class="field">方案链接<input type="text" id="link-input" maxlength="10000" placeholder="粘贴朋友分享的链接" required></label>
+              <button type="submit" class="secondary-button">预览方案</button>
+            </form>
+            <p role="status" class="plan-feedback" id="plan-feedback"></p>
+          </div>
+
+          <div class="plan-lists">
+            <section class="panel plan-section"><h2 class="panel-title">果王候选区</h2><p class="panel-copy">同品种的成熟丰硕、奇异可相邻或斜放，另外两格补同品种苗。点候选可在田里定位。</p><div id="project-list" class="project-list"></div></section>
+            <section class="panel plan-section"><h2 class="panel-title">用量与生长周期</h2><p class="panel-copy">显示图鉴成熟天数。整株移栽的成熟作物无需等待。</p><div id="inventory-list" class="inventory-list"></div><div id="sowing-guide"></div></section>
+          </div>
+        </section>
+      </div>
+
+      <section id="logbook" class="guide-section panel">
+        <header class="book-head">
+          <div><p class="eyebrow">田间实验 · 次日复盘</p><h2>我的种植记录</h2></div>
+          <button type="button" id="record-plan" class="secondary-button">记录当前播种图</button>
+        </header>
+        <p>今天留一份播种图，明天采收后填入每个品种的整株库存，看看还缺哪一种。<a href="guides.html#trial">先看 65 格示范 ↗</a></p>
+        <p id="log-feedback" role="status" class="plan-feedback"></p>
+        <div id="entries"></div>
+      </section>
+      <section class="guide-section" id="guide">
+        <p class="eyebrow">种植笔记</p>
+        <h2>三种肥料怎么撒</h2>
+        <p class="panel-copy">同一茬作物只施一次肥，按你这一茬的目标选。</p>
+        <div class="guide-grid" id="fertilizer-list"></div>
+      </section>
+      <section class="guide-section" id="planning-method" aria-labelledby="planning-method-title">
+        <h2 id="planning-method-title">排布怎么算</h2>
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>看九宫格邻株和稻草人</h3>
+            <p>每株数周围八格，含四个斜角。热图显示实际邻株数。规划器比较田外第一圈和田内空位，沿相连田格估算稻草人覆盖，最多 30 格。可在稻草人图层标出游戏里的实际范围。</p>
+          </article>
+          <article class="content-card">
+            <h3>丰奇库存和日均产出怎么配平</h3>
+            <p>把整株挖出再补种，按施肥后的成熟天数分田。一天苗和两天苗约按 1∶2 播种，催熟到同一天则约按 1∶1。再调整邻株和稻草人，让每个品种收完这一茬的丰硕、奇异库存接近，同时兼顾品种间的日均变异机会。<a href="#trial-75">试排 75 格田 ↗</a></p>
+          </article>
+          <article class="content-card">
+            <h3>果王用同品种的四株</h3>
+            <p>在 2×2 放成熟丰硕、成熟奇异各一株，再补两株苗。熟株可并排或对角放。果王成功会消耗区内作物，重叠候选共用材料。果王优先配平先预留互不重叠的候选，解锁状态以游戏为准。</p>
+          </article>
+        </div>
+        <section class="content-card planning-sources" aria-labelledby="sources-title">
+          <h3 id="sources-title">规则和数据来源</h3>
+          <ul class="planning-source-list" id="sources">
+            <li>游戏内生活指南截图 · 丰硕、奇异、梦幻果王</li>
+            <li><a href="https://www.miyoushe.com/planet/article/80133043" target="_blank" rel="noopener noreferrer">米游社 · 公测种植总攻略（参考施肥建议）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/80068370" target="_blank" rel="noopener noreferrer">米游社 · 公测果王和花王种法（育种与移栽示意）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78996205" target="_blank" rel="noopener noreferrer">米游社 · 连接测试果王技巧（八向判定、错峰施肥）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78757924" target="_blank" rel="noopener noreferrer">米游社 · 星布谷地种植学（果王拼法）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78520476" target="_blank" rel="noopener noreferrer">米游社 · 如何种出梦幻果王（斜放、交替排布、问苗解锁图）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78486544" target="_blank" rel="noopener noreferrer">米游社 · 种植与施肥布局（邻株相对计分示例）</a></li>
+            <li><a href="https://www.miyoushe.com/planet/article/78318788" target="_blank" rel="noopener noreferrer">米游社 · 如何种出果王和稀有花种（旧版布局图解）</a></li>
+            <li><a href="https://github.com/devilr33f/CozyGameData/blob/d48750ddc4ca6590b1c0c83c4035865b2865247b/ExcelBinOutput/BCropPlantCfg.json" target="_blank" rel="noopener noreferrer">客户端配置镜像 · 作物生长与收获轮次</a></li>
+            <li><a href="https://github.com/Eleiyas/HYG-Data/blob/HEAD/Assets/MoleRes/Rel/SRes/MiHoYoBinData/Lua/UI/Codex/Module/CodexPlantViewStrategy.lua#L349" target="_blank" rel="noopener noreferrer">星布谷地客户端资料镜像 · 图鉴对成熟天数的读取方式</a></li>
+            <li><a href="https://github.com/devilr33f/CozyGameData/blob/d48750ddc4ca6590b1c0c83c4035865b2865247b/ExcelBinOutput/BCropGradeCfg.json" target="_blank" rel="noopener noreferrer">客户端配置镜像 · 丰硕、奇异与果王权重条件</a></li>
+            <li><a href="https://github.com/Eleiyas/HYG-Data/blob/HEAD/Assets/MoleRes/Rel/SRes/MiHoYoBinData/Data/TextMap/zh-CN/KM_UIStaticTextMap.json" target="_blank" rel="noopener noreferrer">客户端界面文字 · 稻草人值守上限 30 格</a></li>
+            <li><a href="https://github.com/architect9331/MaaPetit/blob/main/client/src/utils/cropPlanting.ts#L115" target="_blank" rel="noopener noreferrer">MaaPetit · 肥料效果资料整理</a></li>
+          </ul>
+          <p class="source-note">资料说明更新：2026-12-17。当前资料未标注游戏客户端版本号；社区攻略保留原帖日期，连接测试经验与公测信息可能存在差异。实际规则请以当前游戏内说明为准。</p>
+        </section>
+      </section>
+      <nav class="page-directory" aria-label="探索其他页面">
+        <a href="basics.html"><strong>种植基础</strong><span>认清邻株、稻草人和三类肥料。</span></a>
+        <a href="guides.html"><strong>种植攻略</strong><span>读四篇种植手记，对照格子图排果王。</span></a>
+        <a href="share.html"><strong>收获分享</strong><span>把你的收获截图做成分享卡。</span></a>
+      </nav>
+      <section class="showcase-section" aria-labelledby="gallery-title">
+        <a class="showcase-photo" href="share.html" aria-label="查看公开相册"><img src="assets/gallery/flower-path.webp" alt="角色站在花田间的小径上，旁边有一座木桥" loading="lazy"></a>
+        <div class="showcase-content"><p class="demo-label">谷地相册 · 花田小径</p><h2 id="gallery-title">收完这一茬，沿着花田走走</h2><p>从河畔的菜地到雪中的小屋，翻看 13 张谷地留影。也可以选一张自己的截图，写下这次的种植心得，做成收成卡。</p><a href="share.html">逛相册，做收成卡 ↗</a></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>谷地种植簿 · 非官方种植工具</span><span class="site-update">内容维护：2026-12-17</span></footer>
+    <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
+  </div>
+</body>
+</html>

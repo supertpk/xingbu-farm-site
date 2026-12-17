@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作物图鉴｜谷地种植簿</title>
+  <meta name="description" content="查找 17 种作物的首茬天数和可收轮数，收藏并加入田地规划。">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="谷地种植簿">
+  <meta property="og:title" content="作物图鉴｜谷地种植簿">
+  <meta property="og:description" content="查找 17 种作物的首茬天数和可收轮数，收藏并加入田地规划。">
+  <meta property="og:image" content="https://supertpk.github.io/xingbu-farm-site/assets/gallery/first-sprout.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico?v=20261217c" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css?v=20261217c">
+  <link rel="stylesheet" href="pages.css?v=20261217c">
+<link rel="stylesheet" href="valley.css?v=2"><script defer src="data.js?v=20261217c"></script><script defer src="valley.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 40 40" fill="currentColor"><path d="M20 32Q22 12 5 12Q4 26 18 25L18 32ZM20 22Q19 6 35 6Q35 22 20 22M7 34Q20 26 33 34Z"/></svg></span><span>谷地种植簿 <small class="site-subtitle">星布谷地</small></span></a>
+      <nav class="top-nav" aria-label="页面导航"><a href="index.html">谷地首页</a><a href="basics.html">种植入门</a><a href="crops.html" aria-current="page">作物图鉴</a><a href="planner.html">田地规划</a><a href="guides.html">种植攻略</a><a href="share.html">谷地相册</a></nav><button id="lookup">搜索</button>
+    </header>
+    <main class="page" id="top">
+
+      <div class="field-title"><p>BOTANICAL INDEX　 /　 17 种作物</p><h1>作物图鉴</h1>按首茬成熟天数选种。点开插图查看种法，加入规划后可预览再采用。</div>
+      <div class="filters"><input type="search" id="query" placeholder="搜作物或别名，如凤梨" aria-label="搜索作物"><select id="period" aria-label="成熟周期"><option value="">全部周期</option><option value="1">1 天成熟</option><option value="2">2 天成熟</option></select><label><input type="checkbox" id="stars"> 只看收藏</label><output id="matches"></output></div>
+      <section id="plants" aria-label="作物列表"></section>
+      <p class="note-box">插图为示意。周期按站内图鉴资料整理，若版本有调整，可在规划器里修改。收藏只保存在当前浏览器。</p>
+    </main>
+    <footer class="site-footer"><span>谷地种植簿 · 非官方种植工具</span><span class="site-update">内容维护：2026-12-17</span></footer>
+    <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
+  </div>
+</body>
+</html>

@@ -911,5 +911,13 @@
     }
   });
   book.start(current, showPlan);
-  if (!preview) calculate(saved?.crops?.length ? '' : '示例库存仅用于演示，可改成你的实际数量。');
+  const pickedCrop = FarmData.crops.find(c => c.name === new URLSearchParams(location.search).get('add'));
+  if (pickedCrop && !preview) {
+    const config = settings();
+    if (config.crops.some(c => c.name === pickedCrop.name)) calculate(pickedCrop.name + ' 已在规划中。');
+    else if (config.crops.length >= 26) calculate('已达 26 种上限，请先移除一种作物。');
+    else showPlan({...config, crops:[...config.crops,pickedCrop]}, '图鉴选种 · 加入' + pickedCrop.name);
+    history.replaceState(null, '', 'planner.html#planner');
+  }
+  if (!pickedCrop && !preview) calculate(saved?.crops?.length ? '' : '示例库存仅用于演示，可改成你的实际数量。');
 })();

@@ -81,12 +81,14 @@
 
     const link = createExternalLink(guide.url, '阅读米游社原帖 ↗', 'guide-card-link');
     if (link) content.append(link);
+    card.id = "post-" + guide.id;
     card.append(content);
     return card;
   };
 
   const createTopicCard = (topic) => {
     const card = createElement('article', 'topic-card');
+    card.id = "topic-" + topic.id;
     card.dataset.category = topic.category;
 
     const icon = createElement('span', 'topic-icon', topic.icon);
