@@ -14,11 +14,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico?v=20261216a" type="image/x-icon">
   <link rel="stylesheet" href="styles.css?v=20261216a">
-  <link rel="stylesheet" href="pages.css?v=20261216a">
+  <link rel="stylesheet" href="pages.css?v=20261217b">
   <script defer src="data.js?v=20261216a"></script>
   <script defer src="planner.js?v=20261216a"></script>
   <script defer src="fieldbook.js?v=20261216a"></script>
-  <script defer src="app.js?v=20261216a"></script>
+  <script defer src="app.js?v=20261217b"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">跳到主要内容</a>
@@ -34,9 +34,9 @@
         <div class="hero-content">
           <p class="eyebrow">《星布谷地》玩家自制 · 种植规划工具</p>
           <h1>让每一格田<br>都有个好收成</h1>
-          <p class="hero-copy">先填田形和作物库存，再选择丰硕、奇异或梦幻果王目标。规划器会生成播种图、施肥建议和材料估算。</p>
-          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="guides.html#trial">看 65 格对照实验</a><a href="#planning-method">查看排布依据</a></div>
-          <p class="home-course-credit">《生成式人工智能及编程实践 2026年秋学期》</p>
+          <p class="hero-copy">想收丰硕，就让同种作物做邻居。想试试奇异，就把不同品种种在一起。填入你的田形和库存，看看每一格该种什么。</p>
+          <div class="hero-links"><a class="home-primary-link" href="#planner">规划我的田地 <span aria-hidden="true">↗</span></a><a href="guides.html#trial">看 65 格方案对比</a><a href="#planning-method">查看排布依据</a></div>
+          <a class="beginner-link" href="basics.html#neighbors">第一次种田？用九宫格看懂邻株关系 →</a>
         </div>
         <figure class="home-hero-photo"><img src="assets/gallery/first-sprout.webp" alt="谷地朋友们围着刚刚探出头的新苗合影" fetchpriority="high"><figcaption><span>今天的发现</span><strong>一株新苗，也是一段新故事</strong></figcaption></figure>
       </section>
@@ -44,13 +44,13 @@
         <span><strong>17</strong><small>种常见作物</small></span>
         <span><strong>3</strong><small>种肥料</small></span>
         <span><strong>27</strong><small>条攻略与资料入口</small></span>
-        <span class="snapshot-note">从自己的田，到大家分享的收成</span>
+        <a class="snapshot-note" href="share.html#card-editor">有收获截图？制作一张收成卡 →</a>
       </section>
       <section class="quick-start" aria-labelledby="quick-start-title">
         <div class="section-heading">
           <p class="quick-start-kicker">第一次使用</p>
           <h2 id="quick-start-title">先用三步排出第一块田</h2>
-          <p>不确定怎么填？先载入示例看一次完整结果，再把示例库存换成自己的实际数量。</p>
+          <p>首次打开已排好一块 65 格示例田。点一下播种图里的田格，就能看到推荐理由。</p>
         </div>
         <div class="quick-start-grid">
           <article class="quick-start-card">
@@ -66,7 +66,7 @@
             <div><h3>选目标并生成</h3><p>选择果王、丰硕或奇异目标，再切换图层查看播种、覆盖和施肥安排。</p></div>
           </article>
         </div>
-        <p class="quick-start-tip"><strong>第一次试用：</strong>进入规划器后点「载入示例」，再点「生成排布」。示例只用于熟悉界面，不代表你的实际库存。<a href="#planner">现在开始 ↗</a></p>
+        <p class="quick-start-tip"><strong>玉米要不要催熟？</strong>同一块 65 格田，两种排法预计明天分别有 28 株和 57 株苗成熟。差别从哪来？<a href="guides.html#trial">看两套方案怎么算 ↗</a></p>
       </section>
       <div id="trial-75"></div>
       <div id="planner" class="workspace">
@@ -222,7 +222,7 @@
             <li><a href="https://github.com/Eleiyas/HYG-Data/blob/HEAD/Assets/MoleRes/Rel/SRes/MiHoYoBinData/Data/TextMap/zh-CN/KM_UIStaticTextMap.json" target="_blank" rel="noopener noreferrer">客户端界面文字 · 稻草人值守上限 30 格</a></li>
             <li><a href="https://github.com/architect9331/MaaPetit/blob/main/client/src/utils/cropPlanting.ts#L115" target="_blank" rel="noopener noreferrer">MaaPetit · 肥料效果资料整理</a></li>
           </ul>
-          <p class="source-note">资料说明更新：2026-12-16。当前资料未标注游戏客户端版本号；社区攻略保留原帖日期，连接测试经验与公测信息可能存在差异。实际规则请以当前游戏内说明为准。</p>
+          <p class="source-note">资料说明更新：2026-12-17。当前资料未标注游戏客户端版本号；社区攻略保留原帖日期，连接测试经验与公测信息可能存在差异。实际规则请以当前游戏内说明为准。</p>
         </section>
       </section>
       <nav class="page-directory" aria-label="探索其他页面">
@@ -235,7 +235,7 @@
         <div class="showcase-content"><p class="demo-label">谷地相册 · 花田小径</p><h2 id="gallery-title">收完这一茬，沿着花田走走</h2><p>从河畔的菜地到雪中的小屋，翻看 13 张谷地留影。也可以选一张自己的截图，写下这次的种植心得，做成收成卡。</p><a href="share.html">逛相册，做收成卡 ↗</a></div>
       </section>
     </main>
-    <footer class="site-footer"><span>谷地种植簿 · 非官方种植工具</span><span class="site-update">内容维护：2026-12-16</span></footer>
+    <footer class="site-footer"><span>谷地种植簿 · 非官方种植工具</span><span class="site-update">内容维护：2026-12-17</span></footer>
     <p class="assignment-watermark">《生成式人工智能及编程实践 2026年秋学期》</p>
   </div>
 </body>

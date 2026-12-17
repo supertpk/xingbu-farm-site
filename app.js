@@ -835,7 +835,7 @@
   });
   $('use-scarecrow').addEventListener('input', limits);
   $('add-crop').addEventListener('click', () => { appendCrop().focus(); markDirty(); });
-  $('load-example').addEventListener('click', () => { load(example); calculate('示例库存仅用于演示，可改成你的实际数量。'); });
+  $('load-example').addEventListener('click', () => showPlan(example, '示例田 · 预览中，原设置已保留'));
   $('fertilizer-goal').addEventListener('change', (event) => {
     fertilizerGoal = event.target.value;
     if (!result || editingLayout) return;

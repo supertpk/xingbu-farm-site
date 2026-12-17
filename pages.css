@@ -462,3 +462,22 @@
   .quick-start-grid { grid-template-columns: minmax(0, 1fr); }
   .site-footer { align-items: flex-start; }
 }
+
+.beginner-link { display:inline-block; margin-top:1rem; color:#fff4cb; font-size:.9rem; text-underline-offset:4px }
+.home-snapshot a.snapshot-note { color:#415934; font-weight:700; text-underline-offset:4px }
+.yield-chart { margin:1rem 0; padding:clamp(.75rem,2vw,1.6rem); background:#fffdf6; border:1px solid var(--line); border-radius:16px; color:#304832 }
+.yield-chart figcaption { font-size:1.2rem; font-weight:800 }
+.yield-chart small { display:inline-block; color:#586249; font-size:.85rem; font-weight:500 }
+.yield-chart div { display:grid; grid-template-columns:4em 1fr 2em; align-items:center; gap:.5em; margin:.8rem 0 }
+.yield-chart span { display:flex; background:#eeeee4; border-radius:6px; overflow:hidden }
+.yield-chart i { flex:0 0 calc(100% / 3); padding:.55em 0; text-align:center; font-style:normal; font-weight:700; color:#552a1f; background:#efb9a6 }
+.yield-chart div:first-of-type i { flex-basis:calc(1400% / 57) }
+.yield-chart i:nth-child(2) { color:#344321; background:#cedead }
+.yield-chart i:nth-child(3) { color:#543e15; background:#f7d67c }
+.yield-chart p { line-height:1.75; margin-top:.5rem }
+.yield-chart p:last-child { color:#53614d; font-size:.9rem }
+@media(max-width:600px) {
+ .yield-chart div { font-size:.78rem; grid-template-columns:3.5em 1fr 1.5em; gap:.25em }
+ .yield-chart i { line-height:1.4 }
+ .home-snapshot a.snapshot-note { display:block; margin:0 }
+}
